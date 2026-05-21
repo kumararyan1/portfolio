@@ -152,3 +152,74 @@ body {
     font-size: 0.8rem;
   }
 }
+
+/* Spotify Widget */
+.spotify-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.spotify-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: rgba(29, 185, 84, 0.1);
+  border: 1px solid rgba(29, 185, 84, 0.3);
+  border-radius: 20px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  max-width: 220px;
+}
+
+.spotify-link:hover {
+  background-color: rgba(29, 185, 84, 0.2);
+  border-color: rgba(29, 185, 84, 0.5);
+  transform: translateY(-2px);
+}
+
+.spotify-icon {
+  width: 18px;
+  height: 18px;
+  fill: #1db954;
+  flex-shrink: 0;
+}
+
+.spotify-status {
+  font-size: 0.75rem;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "Source Code Pro", monospace;
+}
+
+.spotify-link:hover .spotify-status {
+  color: #1db954;
+}
+
+.spotify-link.playing .spotify-status {
+  color: #1db954;
+}
+
+@media (max-width: 640px) {
+  .spotify-widget {
+    bottom: 15px;
+    right: 15px;
+  }
+
+  .spotify-link {
+    padding: 8px 12px;
+  }
+
+  .spotify-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .spotify-status {
+    font-size: 0.7rem;
+  }
+}
