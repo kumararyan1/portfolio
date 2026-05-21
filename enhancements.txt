@@ -21,3 +21,5 @@ Blog/Writing Section - If you have medium articles or blog posts
 GitHub Stats - Small badges showing contributions or profile stats (stars, repos, etc.)
 
 Dark/Light Mode Toggle - Though your dark theme is already solid
+ewedkla
+ada
