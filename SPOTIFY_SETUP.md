@@ -1,94 +1,78 @@
-# Spotify Widget Setup Guide
+# Spotify Now Playing Widget Setup
 
-## Current Status
-The widget is live and will display "Not playing" or "Spotify linked" until you configure the API endpoint.
+The widget reads `now-playing.json` from the site. A GitHub Actions workflow
+refreshes that file from the Spotify API every 5 minutes, so no server or token
+is exposed in the browser.
 
-## Secure Setup - Option 1: Vercel Serverless Function (Recommended)
+## 1. Create a Spotify Developer app
 
-### Step 1: Create Vercel Function
-1. Create a `/api` folder in your portfolio repo
-2. Create `/api/now-playing.js`:
+1. Go to https://developer.spotify.com/dashboard and log in.
+2. Click **Create app**.
+3. Fill in any name and description. For the redirect URI, use exactly:
+   `http://127.0.0.1:8888/callback`
+4. Under **Which API/SDKs are you planning to use?**, select **Web API**.
+5. Save the app, then open its settings and copy the **Client ID** and
+   **Client secret**.
 
-```javascript
-// pages/api/now-playing.js
-import {getSession} from 'next-auth/react';
+## 2. Generate a refresh token
 
-export default async function handler(req, res) {
-  // Set CORS headers
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Origin', '*');
+Run the helper locally (requires Node.js 18 or newer):
 
-  const {access_token, refresh_token} = await getSpotifyTokens();
-
-  try {
-    const response = await fetch('https://api.spotify.com/v1/me/player/currently-playing', {
-      headers: {
-        Authorization: `Bearer ${access_token}`,
-      },
-    });
-
-    if (response.status === 204 || !response.ok) {
-      return res.status(200).json({isPlaying: false});
-    }
-
-    const data = await response.json();
-
-    if (!data.item) {
-      return res.status(200).json({isPlaying: false});
-    }
-
-    res.status(200).json({
-      isPlaying: data.is_playing,
-      title: data.item.name,
-      artist: data.item.artists[0]?.name || 'Unknown',
-      album: data.item.album?.name,
-      albumImageUrl: data.item.album?.images?.[0]?.url,
-      songUrl: data.item.external_urls?.spotify,
-    });
-  } catch (error) {
-    res.status(200).json({isPlaying: false});
-  }
-}
+```sh
+node scripts/get-spotify-refresh-token.mjs
 ```
 
-### Step 2: Deploy & Update Endpoint
-1. Push to GitHub
-2. Deploy to Vercel
-3. Update `SPOTIFY_API_ENDPOINT` in `script.js` to your Vercel URL
+It prompts for the Client ID and Client Secret. You can also pass them inline:
 
----
-
-## Secure Setup - Option 2: Use An Existing Public Service
-
-### Recommended Services (No Token Storage on Frontend):
-- **Spotify Now Playing API**: Generic services that handle OAuth securely
-- **Your own GitHub Actions** + GitHub Pages
-
-Update `script.js` with the endpoint URL:
-```javascript
-const SPOTIFY_API_ENDPOINT = 'https://your-vercel-app.vercel.app/api/now-playing';
+```sh
+SPOTIFY_CLIENT_ID=your_client_id \
+SPOTIFY_CLIENT_SECRET=your_client_secret \
+node scripts/get-spotify-refresh-token.mjs
 ```
 
----
+Your browser opens the Spotify authorization page. Approve the read-only
+permissions, then copy the refresh token printed in the terminal.
 
-## Security Considerations ✅
+The required scopes are `user-read-currently-playing` and
+`user-read-playback-state`.
 
-1. **No exposed tokens**: Never put Spotify tokens in frontend code
-2. **Server-side OAuth**: All Spotify API calls happen on your server
-3. **Public data only**: Currently playing track is non-sensitive
-4. **Rate limiting**: Add rate limiting on your backend to prevent abuse
-5. **CORS**: Restrict origins if needed (or use a public endpoint)
+## 3. Add the repository secrets
 
----
+Using the GitHub CLI from the repository directory:
 
-## What the Widget Shows
-- Current track name + artist if playing
-- "Not playing" if nothing is playing
-- Updates every 30 seconds
+```sh
+gh secret set SPOTIFY_CLIENT_ID
+gh secret set SPOTIFY_CLIENT_SECRET
+gh secret set SPOTIFY_REFRESH_TOKEN
+```
 
-## Current Widget Style
-- Minimal green accent (#1db954 - Spotify green)
-- Fixed bottom-right corner
-- Responsive design (mobile-friendly)
-- Smooth hover effects
-- Matches your minimalist dark theme
+Or add them in GitHub under **Settings > Secrets and variables > Actions**.
+
+## 4. Run the workflow
+
+1. Push the workflow file to the default branch (`main`).
+2. Open **Actions > Update Spotify now playing > Run workflow**.
+3. The workflow writes the current track to `now-playing.json` and commits it.
+4. The site will then show the current track and update every 30 seconds.
+
+Scheduled workflows run every 5 minutes, but GitHub may delay them during busy
+periods. Expect updates within roughly 5-15 minutes.
+
+## Troubleshooting
+
+- **Workflow fails with a 401/400 token error**: the refresh token was revoked
+  or the client ID/secret changed. Repeat step 2 and update the secret.
+- **`now-playing.json` says `isPlaying: false`**: nothing is actively playing,
+  or the Spotify account is private/idle.
+- **Widget says "Spotify linked"**: `now-playing.json` could not be loaded.
+  Check that the file exists on the deployed site.
+- **Token exchange fails with `INVALID_CLIENT`**: the redirect URI in the
+  Spotify app must exactly match `http://127.0.0.1:8888/callback`.
+- **Workflow cannot push the commit**: enable write permissions under
+  **Settings > Actions > General > Workflow permissions**.
+
+## Security
+
+- Secrets live only in GitHub Actions, never in the browser.
+- The refresh token grants read-only access to current playback state.
+- Delete the Spotify app or remove the GitHub secrets to revoke access.
