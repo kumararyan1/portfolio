@@ -1,2 +1,4 @@
 enhancements.txt
 .DS_Store
+.dev.vars
+.wrangler/
