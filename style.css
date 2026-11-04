@@ -154,7 +154,37 @@ main {
 .about,
 .experience,
 .projects-body {
+  position: relative;
+  isolation: isolate;
   font-size: 0.9rem;
+}
+
+.about::before,
+.experience::before,
+.projects-body::before {
+  content: "";
+  position: absolute;
+  inset: -12px -14px;
+  z-index: -1;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.022);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about:hover::before,
+  .experience:hover::before,
+  .projects-body:hover::before {
+    opacity: 1;
+  }
+}
+
+.about:focus-within::before,
+.experience:focus-within::before,
+.projects-body:focus-within::before {
+  opacity: 1;
 }
 
 .about h2,
@@ -199,10 +229,43 @@ main {
 }
 
 .experience-list {
+  position: relative;
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 28px;
+  padding-left: 20px;
+}
+
+.experience-list::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  bottom: 9px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--border) 8%,
+    var(--border) 92%,
+    transparent
+  );
+}
+
+.experience-item {
+  position: relative;
+}
+
+.experience-item::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
 }
 
 .experience-header {
