@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta
       name="spotify-endpoint"
       content="https://spotify-now-playing.kumararyan1.workers.dev/now-playing"
@@ -11,24 +12,51 @@
       name="description"
       content="Kumar Aryan Singh - Software engineer exploring cloud, infra and ML"
     />
+    <link rel="canonical" href="https://airon.sh/" />
+    <link
+      rel="preload"
+      href="fonts/source-code-pro-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kumar Aryan Singh" />
+    <meta property="og:url" content="https://airon.sh/" />
     <meta property="og:title" content="Kumar Aryan Singh" />
     <meta
       property="og:description"
       content="Software engineer @Goldman Sachs exploring cloud, infra and ML"
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://airon.sh/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Kumar Aryan Singh - Software engineer at Goldman Sachs"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@meranaamaryan" />
+    <meta name="twitter:creator" content="@meranaamaryan" />
+    <meta name="twitter:title" content="Kumar Aryan Singh" />
+    <meta
+      name="twitter:description"
+      content="Software engineer @Goldman Sachs exploring cloud, infra and ML"
+    />
+    <meta name="twitter:image" content="https://airon.sh/og-image.png" />
     <title>Kumar Aryan Singh</title>
     <link rel="icon" href="favicon.ico" />
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=4" />
   </head>
   <body>
+    <a class="skip-link" href="#main">skip to content</a>
     <div class="container">
-      <div class="header">
+      <header class="header">
         <div class="left">
           <h1>Kumar Aryan Singh</h1>
           <p>Software engineer @Goldman Sachs</p>
         </div>
-        <div class="links-right">
+        <nav class="links-right" aria-label="Social links">
           <a
             href="https://github.com/kumararyan1"
             target="_blank"
@@ -47,57 +75,91 @@
             rel="noopener noreferrer"
             >X</a
           >
-        </div>
-      </div>
-      <div class="projects-body">
-        <h2>stuff that i have worked on</h2>
-        <ul>
-          <li>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="about" aria-labelledby="about-heading">
+          <h2 id="about-heading">about</h2>
+          <p>
+            I'm a software engineer at Goldman Sachs, interested in cloud
+            infrastructure, developer tooling, and ML. I build small utilities
+            that make everyday work a little better.
+          </p>
+          <p class="tools">
+            <span class="tools-label">tools</span>
+            Python · Swift · TypeScript · Java · Shell · HTML/CSS · Vite
+          </p>
+          <p class="currently">
+            currently building
             <a
               href="https://github.com/kumararyan1/battdoctor"
               target="_blank"
               rel="noopener noreferrer"
               >battdoctor</a
             >
-            — a local battery and performance diagnostics tool for Apple Silicon
-            Macs running macOS 14+
-          </li>
-          <li>
-            <a
-              href="https://github.com/kumararyan1/reconify"
-              target="_blank"
-              rel="noopener noreferrer"
-              >reconify</a
-            >
-            — a recon tool to compare financial pnl datasets for testing
-          </li>
-          <li>
-            <a
-              href="https://github.com/kumararyan1/Tank-Wars"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Tank-Wars</a
-            >
-            — pretty bad clone of the tank stars mobile game :")
-          </li>
-          <li>
-            <a
-              href="https://github.com/kumararyan1/india-tax-rupee"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Where did my Tax Go?</a
-            >
-            — a minimal Vite-based web app showing tax to Indian Union Budget
-            2025-26 expenditure split
-          </li>
-        </ul>
-      </div>
-      <div class="now-playing" id="now-playing" aria-live="polite">
+            — local battery and performance diagnostics for Apple Silicon Macs.
+          </p>
+        </section>
+
+        <section class="projects-body" aria-labelledby="projects-heading">
+          <h2 id="projects-heading">stuff that i have worked on</h2>
+          <ul>
+            <li>
+              <a
+                href="https://github.com/kumararyan1/battdoctor"
+                target="_blank"
+                rel="noopener noreferrer"
+                >battdoctor</a
+              >
+              — a local battery and performance diagnostics tool for Apple
+              Silicon Macs running macOS 14+
+              <span class="project-tags">Python · Swift · Shell</span>
+            </li>
+            <li>
+              <a
+                href="https://github.com/kumararyan1/reconify"
+                target="_blank"
+                rel="noopener noreferrer"
+                >reconify</a
+              >
+              — a recon tool to compare financial PnL datasets for testing
+              <span class="project-tags">TypeScript</span>
+            </li>
+            <li>
+              <a
+                href="https://github.com/kumararyan1/Tank-Wars"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Tank-Wars</a
+              >
+              — pretty bad clone of the tank stars mobile game :")
+              <span class="project-tags">Java</span>
+            </li>
+            <li>
+              <a
+                href="https://github.com/kumararyan1/india-tax-rupee"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Where did my Tax Go?</a
+              >
+              — a minimal Vite-based web app showing tax to Indian Union Budget
+              2025-26 expenditure split
+              <span class="project-tags">JavaScript · Vite</span>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="now-playing" id="now-playing" aria-label="Spotify now playing">
         <div class="now-playing-art-wrap">
           <img
             id="now-playing-art"
             class="now-playing-art"
             alt=""
+            width="44"
+            height="44"
+            decoding="async"
             draggable="false"
           />
           <svg
@@ -121,11 +183,37 @@
           </span>
           <span class="now-playing-status" id="now-playing-status">Loading</span>
         </div>
-      </div>
+      </aside>
+
       <footer class="footer">
         <p>get in touch — <a href="mailto:karyansingh06@gmail.com">email</a></p>
       </footer>
     </div>
-    <script src="script.js?v=3"></script>
+    <div
+      class="sr-only"
+      id="spotify-announcer"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kumar Aryan Singh",
+        "url": "https://airon.sh/",
+        "jobTitle": "Software Engineer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Goldman Sachs"
+        },
+        "sameAs": [
+          "https://github.com/kumararyan1",
+          "https://www.linkedin.com/in/kumararyan1",
+          "https://twitter.com/meranaamaryan"
+        ]
+      }
+    </script>
+    <script src="script.js?v=4"></script>
   </body>
 </html>
