@@ -1,8 +1,9 @@
-# Spotify Now Playing Widget Setup
+# Spotify Now Playing Bar Setup
 
-The widget reads `now-playing.json` from the site. A GitHub Actions workflow
-refreshes that file from the Spotify API every 5 minutes, so no server or token
-is exposed in the browser.
+The media bar fetches a Cloudflare Worker endpoint every 15 seconds. The worker
+holds the Spotify refresh token, refreshes the access token, and returns the
+current track (or the last played track when nothing is playing). No Spotify
+token is exposed in the browser.
 
 ## 1. Create a Spotify Developer app
 
@@ -22,57 +23,86 @@ Run the helper locally (requires Node.js 18 or newer):
 node scripts/get-spotify-refresh-token.mjs
 ```
 
-It prompts for the Client ID and Client Secret. You can also pass them inline:
+It prompts for the Client ID and Client Secret. Your browser opens the Spotify
+authorization page; approve the read-only permissions and copy the refresh token
+printed in the terminal.
+
+The required scopes are `user-read-currently-playing`,
+`user-read-playback-state` and `user-read-recently-played`.
+
+## 3. Deploy the Cloudflare Worker
+
+From the repository root:
 
 ```sh
-SPOTIFY_CLIENT_ID=your_client_id \
-SPOTIFY_CLIENT_SECRET=your_client_secret \
-node scripts/get-spotify-refresh-token.mjs
+cd worker
+npx wrangler login
+npx wrangler secret put SPOTIFY_CLIENT_ID
+npx wrangler secret put SPOTIFY_CLIENT_SECRET
+npx wrangler secret put SPOTIFY_REFRESH_TOKEN
+npx wrangler deploy
 ```
 
-Your browser opens the Spotify authorization page. Approve the read-only
-permissions, then copy the refresh token printed in the terminal.
+Wrangler prints the deployed URL, for example:
 
-The required scopes are `user-read-currently-playing` and
-`user-read-playback-state`.
+```
+https://spotify-now-playing.your-subdomain.workers.dev
+```
 
-## 3. Add the repository secrets
+## 4. Point the site at the Worker
 
-Using the GitHub CLI from the repository directory:
+The deployed URL is already configured in `index.html`:
+
+```html
+<meta
+  name="spotify-endpoint"
+  content="https://spotify-now-playing.kumararyan1.workers.dev/now-playing"
+/>
+```
+
+Deploy the site. The bar polls the worker every 15 seconds.
+
+## 5. Remove the old GitHub Actions secrets (optional)
+
+The old GitHub Actions workflow and `now-playing.json` fallback have been
+removed. You can also delete the Spotify secrets from GitHub under
+**Settings > Secrets and variables > Actions**.
+
+## Local Worker Development
+
+Create `worker/.dev.vars` (ignored by git):
 
 ```sh
-gh secret set SPOTIFY_CLIENT_ID
-gh secret set SPOTIFY_CLIENT_SECRET
-gh secret set SPOTIFY_REFRESH_TOKEN
+SPOTIFY_CLIENT_ID=your_client_id
+SPOTIFY_CLIENT_SECRET=your_client_secret
+SPOTIFY_REFRESH_TOKEN=your_refresh_token
 ```
 
-Or add them in GitHub under **Settings > Secrets and variables > Actions**.
+Then run:
 
-## 4. Run the workflow
-
-1. Push the workflow file to the default branch (`main`).
-2. Open **Actions > Update Spotify now playing > Run workflow**.
-3. The workflow writes the current track to `now-playing.json` and commits it.
-4. The site will then show the current track and update every 30 seconds.
-
-Scheduled workflows run every 5 minutes, but GitHub may delay them during busy
-periods. Expect updates within roughly 5-15 minutes.
+```sh
+cd worker
+npx wrangler dev
+```
 
 ## Troubleshooting
 
-- **Workflow fails with a 401/400 token error**: the refresh token was revoked
-  or the client ID/secret changed. Repeat step 2 and update the secret.
-- **`now-playing.json` says `isPlaying: false`**: nothing is actively playing,
-  or the Spotify account is private/idle.
-- **Widget says "Spotify linked"**: `now-playing.json` could not be loaded.
-  Check that the file exists on the deployed site.
-- **Token exchange fails with `INVALID_CLIENT`**: the redirect URI in the
-  Spotify app must exactly match `http://127.0.0.1:8888/callback`.
-- **Workflow cannot push the commit**: enable write permissions under
-  **Settings > Actions > General > Workflow permissions**.
+- **Worker returns 500**: one or more secrets are missing. Re-run
+  `npx wrangler secret put ...`.
+- **Worker returns 502**: check `cd worker && npx wrangler tail` for the Spotify
+  error. A revoked refresh token or changed client credentials is the usual
+  cause.
+- **Last played never appears**: regenerate the refresh token so it includes
+  `user-read-recently-played`.
+- **Bar shows "Playback unavailable"**: the endpoint could not be reached. Check
+  the worker URL in the `spotify-endpoint` meta tag.
+- **Bar shows "Nothing played yet"**: no active playback and no listening
+  history.
 
 ## Security
 
-- Secrets live only in GitHub Actions, never in the browser.
-- The refresh token grants read-only access to current playback state.
-- Delete the Spotify app or remove the GitHub secrets to revoke access.
+- Secrets live only in Cloudflare Worker secrets, never in the browser.
+- The endpoint returns public playback metadata only.
+- The refresh token grants read-only access to current and recent playback
+  state.
+- Delete the worker or its secrets to revoke access.

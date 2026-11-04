@@ -5,7 +5,11 @@ import { createInterface } from "node:readline/promises";
 
 const PORT = 8888;
 const REDIRECT_URI = `http://127.0.0.1:${PORT}/callback`;
-const SCOPES = ["user-read-currently-playing", "user-read-playback-state"];
+const SCOPES = [
+  "user-read-currently-playing",
+  "user-read-playback-state",
+  "user-read-recently-played",
+];
 
 let clientId = process.env.SPOTIFY_CLIENT_ID?.trim();
 let clientSecret = process.env.SPOTIFY_CLIENT_SECRET?.trim();
