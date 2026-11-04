@@ -4,6 +4,22 @@ const NOW_PLAYING_URL = document
   .querySelector('meta[name="spotify-endpoint"]')
   ?.content.trim();
 
+const POLL_INTERVAL = 15000;
+
+const announcer = document.getElementById("spotify-announcer");
+let lastAnnounced = "";
+let pollTimer = null;
+let isFetching = false;
+
+function announce(message) {
+  if (message === lastAnnounced) {
+    return;
+  }
+
+  lastAnnounced = message;
+  announcer.textContent = message;
+}
+
 function renderNowPlaying(data) {
   const bar = document.getElementById("now-playing");
   const art = document.getElementById("now-playing-art");
@@ -18,12 +34,15 @@ function renderNowPlaying(data) {
     artist.textContent = "Nothing played yet";
     status.textContent = "Spotify";
     bar.title = "Spotify";
+    announce("Spotify: nothing played yet");
     return;
   }
 
+  const artistName = data.artist || "Unknown artist";
+
   title.textContent = data.title;
-  artist.textContent = data.artist || "Unknown artist";
-  bar.title = `${data.title} — ${data.artist || "Unknown artist"}`;
+  artist.textContent = artistName;
+  bar.title = `${data.title} — ${artistName}`;
 
   if (data.albumImageUrl) {
     art.onerror = () => bar.classList.remove("has-art");
@@ -41,6 +60,10 @@ function renderNowPlaying(data) {
     bar.classList.remove("is-playing");
     status.textContent = "Last played";
   }
+
+  announce(
+    `${data.isPlaying ? "Now playing" : "Last played"}: ${data.title} by ${artistName}`,
+  );
 }
 
 function renderUnavailable() {
@@ -56,13 +79,30 @@ function renderUnavailable() {
   artist.textContent = "Playback unavailable";
   status.textContent = "Offline";
   bar.title = "Spotify";
+  announce("Spotify playback unavailable");
+}
+
+function scheduleNextPoll() {
+  if (document.hidden) {
+    return;
+  }
+
+  clearTimeout(pollTimer);
+  pollTimer = setTimeout(fetchSpotifyNowPlaying, POLL_INTERVAL);
 }
 
 async function fetchSpotifyNowPlaying() {
-  if (!NOW_PLAYING_URL) {
-    renderUnavailable();
+  if (isFetching) {
     return;
   }
+
+  if (!NOW_PLAYING_URL) {
+    renderUnavailable();
+    scheduleNextPoll();
+    return;
+  }
+
+  isFetching = true;
 
   try {
     const response = await fetch(`${NOW_PLAYING_URL}?t=${Date.now()}`, {
@@ -77,11 +117,20 @@ async function fetchSpotifyNowPlaying() {
   } catch (error) {
     console.error("Spotify widget error:", error);
     renderUnavailable();
+  } finally {
+    isFetching = false;
+    scheduleNextPoll();
   }
 }
 
-// Fetch on page load
-fetchSpotifyNowPlaying();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    clearTimeout(pollTimer);
+    pollTimer = null;
+    return;
+  }
 
-// Refresh every 15 seconds
-setInterval(fetchSpotifyNowPlaying, 15000);
+  fetchSpotifyNowPlaying();
+});
+
+fetchSpotifyNowPlaying();
