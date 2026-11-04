@@ -181,18 +181,23 @@ body {
 }
 
 .now-playing-art {
+  display: none;
   object-fit: cover;
 }
 
-.now-playing-art[hidden],
-.now-playing-placeholder[hidden] {
-  display: none;
-}
-
 .now-playing-placeholder {
+  display: block;
   padding: 10px;
   background: #181818;
   fill: #1db954;
+}
+
+.now-playing.has-art .now-playing-art {
+  display: block;
+}
+
+.now-playing.has-art .now-playing-placeholder {
+  display: none;
 }
 
 .now-playing-meta {
