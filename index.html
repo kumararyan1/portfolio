@@ -46,7 +46,7 @@
     <meta name="twitter:image" content="https://airon.sh/og-image.png" />
     <title>Kumar Aryan Singh</title>
     <link rel="icon" href="favicon.ico" />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
   </head>
   <body>
     <a class="skip-link" href="#main">skip to content</a>
@@ -82,9 +82,10 @@
         <section class="about" aria-labelledby="about-heading">
           <h2 id="about-heading">about</h2>
           <p>
-            I'm a software engineer at Goldman Sachs, interested in cloud
-            infrastructure, developer tooling, and ML. I build small utilities
-            that make everyday work a little better.
+            I'm a software engineer at Goldman Sachs, working on multi-region
+            cloud infrastructure and trade-processing systems. I care about
+            low-latency backends, developer tooling, and ML — and I build small
+            utilities that make everyday work a little better.
           </p>
           <p class="tools">
             <span class="tools-label">tools</span>
@@ -100,6 +101,63 @@
             >
             — local battery and performance diagnostics for Apple Silicon Macs.
           </p>
+        </section>
+
+        <section class="experience" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">experience</h2>
+          <ol class="experience-list">
+            <li class="experience-item">
+              <div class="experience-header">
+                <p class="experience-role">
+                  <span class="experience-title">Engineering Analyst</span>
+                  <span class="experience-company">Goldman Sachs</span>
+                </p>
+                <p class="experience-meta">Jul 2025 – Present · Bengaluru</p>
+              </div>
+              <ul class="experience-points">
+                <li>
+                  Built a multi-region cloud caching layer across the US, Europe
+                  and Asia for high-volume trade processing; shipped it as IaC
+                  with automated deployment pipelines.
+                </li>
+                <li>
+                  Cut asset-class retrieval time by 96% (38.9s → 1.5s per 100
+                  messages) and increased OTC throughput 4× (381 → 1,522
+                  messages/hour) at a &gt;90% cache hit rate.
+                </li>
+                <li>
+                  Removed the root cause of recurring false wash-account
+                  exceptions, clearing &gt;95% of an ~88K backlog and automating
+                  SLA monitoring for P&amp;L workflows.
+                </li>
+              </ul>
+              <p class="experience-tags">
+                Java · TypeScript · Apache Spark · AWS · Kafka · Snowflake
+              </p>
+            </li>
+            <li class="experience-item">
+              <div class="experience-header">
+                <p class="experience-role">
+                  <span class="experience-title">Summer Analyst</span>
+                  <span class="experience-company">Goldman Sachs</span>
+                </p>
+                <p class="experience-meta">May 2024 – Jul 2024 · Bengaluru</p>
+              </div>
+              <ul class="experience-points">
+                <li>
+                  Retrofitted the FX P&amp;L calculation in Apache Spark onto the
+                  firmwide OTC derivatives framework.
+                </li>
+                <li>
+                  Built a REST microservice for position data and validated ~300M
+                  contract-position rows per business date.
+                </li>
+              </ul>
+              <p class="experience-tags">
+                Java · Apache Spark · Snowflake · REST
+              </p>
+            </li>
+          </ol>
         </section>
 
         <section class="projects-body" aria-labelledby="projects-heading">
@@ -214,6 +272,6 @@
         ]
       }
     </script>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
   </body>
 </html>

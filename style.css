@@ -152,11 +152,13 @@ main {
 }
 
 .about,
+.experience,
 .projects-body {
   font-size: 0.9rem;
 }
 
 .about h2,
+.experience h2,
 .projects-body h2 {
   font-size: 1rem;
   font-weight: 500;
@@ -194,6 +196,77 @@ main {
 .currently a:hover,
 .currently a:focus-visible {
   border-bottom-color: var(--text);
+}
+
+.experience-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.experience-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.experience-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.experience-title {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.experience-company {
+  color: var(--text-muted);
+}
+
+.experience-company::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--text-dim);
+}
+
+.experience-meta {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.experience-points {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.experience-points li {
+  color: var(--text-muted);
+  padding-left: 14px;
+  position: relative;
+  text-wrap: pretty;
+}
+
+.experience-points li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--text-dim);
+}
+
+.experience-tags {
+  margin-top: 10px;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.2px;
 }
 
 .projects-body ul {
@@ -392,6 +465,8 @@ main {
 @media (prefers-reduced-motion: no-preference) {
   .header,
   .about,
+  .experience h2,
+  .experience-item,
   .projects-body h2,
   .projects-body li,
   .now-playing,
@@ -403,32 +478,44 @@ main {
     animation-delay: 40ms;
   }
 
-  .projects-body h2 {
+  .experience h2 {
     animation-delay: 80ms;
   }
 
-  .projects-body li:nth-child(1) {
+  .experience-item:nth-child(1) {
     animation-delay: 120ms;
   }
 
-  .projects-body li:nth-child(2) {
+  .experience-item:nth-child(2) {
     animation-delay: 160ms;
   }
 
-  .projects-body li:nth-child(3) {
+  .projects-body h2 {
     animation-delay: 200ms;
   }
 
-  .projects-body li:nth-child(4) {
+  .projects-body li:nth-child(1) {
     animation-delay: 240ms;
   }
 
-  .now-playing {
+  .projects-body li:nth-child(2) {
     animation-delay: 280ms;
   }
 
-  .footer {
+  .projects-body li:nth-child(3) {
     animation-delay: 320ms;
+  }
+
+  .projects-body li:nth-child(4) {
+    animation-delay: 360ms;
+  }
+
+  .now-playing {
+    animation-delay: 400ms;
+  }
+
+  .footer {
+    animation-delay: 440ms;
   }
 }
 
@@ -446,6 +533,8 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .header,
   .about,
+  .experience h2,
+  .experience-item,
   .projects-body h2,
   .projects-body li,
   .now-playing,
@@ -490,6 +579,15 @@ main {
   main {
     gap: 36px;
     margin-bottom: 40px;
+  }
+
+  .experience-header {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .experience-meta {
+    white-space: normal;
   }
 }
 
