@@ -7,15 +7,13 @@ const NOW_PLAYING_URL = document
 function renderNowPlaying(data) {
   const bar = document.getElementById("now-playing");
   const art = document.getElementById("now-playing-art");
-  const placeholder = document.getElementById("now-playing-placeholder");
   const title = document.getElementById("now-playing-title");
   const artist = document.getElementById("now-playing-artist");
   const status = document.getElementById("now-playing-status");
 
   if (!data || !data.title) {
-    bar.classList.remove("is-playing");
-    art.hidden = true;
-    placeholder.hidden = false;
+    bar.classList.remove("is-playing", "has-art");
+    art.removeAttribute("src");
     title.textContent = "Spotify";
     artist.textContent = "Nothing played yet";
     status.textContent = "Spotify";
@@ -28,16 +26,12 @@ function renderNowPlaying(data) {
   bar.title = `${data.title} — ${data.artist || "Unknown artist"}`;
 
   if (data.albumImageUrl) {
-    art.onerror = () => {
-      art.hidden = true;
-      placeholder.hidden = false;
-    };
+    art.onerror = () => bar.classList.remove("has-art");
     art.src = data.albumImageUrl;
-    art.hidden = false;
-    placeholder.hidden = true;
+    bar.classList.add("has-art");
   } else {
-    art.hidden = true;
-    placeholder.hidden = false;
+    art.removeAttribute("src");
+    bar.classList.remove("has-art");
   }
 
   if (data.isPlaying) {
@@ -52,14 +46,12 @@ function renderNowPlaying(data) {
 function renderUnavailable() {
   const bar = document.getElementById("now-playing");
   const art = document.getElementById("now-playing-art");
-  const placeholder = document.getElementById("now-playing-placeholder");
   const title = document.getElementById("now-playing-title");
   const artist = document.getElementById("now-playing-artist");
   const status = document.getElementById("now-playing-status");
 
-  bar.classList.remove("is-playing");
-  art.hidden = true;
-  placeholder.hidden = false;
+  bar.classList.remove("is-playing", "has-art");
+  art.removeAttribute("src");
   title.textContent = "Spotify";
   artist.textContent = "Playback unavailable";
   status.textContent = "Offline";
