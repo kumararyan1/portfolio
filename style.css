@@ -404,8 +404,14 @@ main {
   align-items: center;
   gap: 14px;
   padding: 12px 14px;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(29, 185, 84, 0.13) 0%,
+      rgba(29, 185, 84, 0.035) 42%,
+      var(--surface) 78%
+    );
+  border: 1px solid rgba(29, 185, 84, 0.16);
   border-radius: 12px;
   user-select: none;
 }
