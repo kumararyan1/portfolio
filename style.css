@@ -37,7 +37,8 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family:
+    "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 14px;
   line-height: 1.6;
   display: flex;
@@ -174,16 +175,12 @@ main {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .about:hover::before,
-  .experience:hover::before,
-  .projects-body:hover::before {
+  .experience:hover::before {
     opacity: 1;
   }
 }
 
-.about:focus-within::before,
-.experience:focus-within::before,
-.projects-body:focus-within::before {
+.experience:focus-within::before {
   opacity: 1;
 }
 
@@ -404,13 +401,12 @@ main {
   align-items: center;
   gap: 14px;
   padding: 12px 14px;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(29, 185, 84, 0.13) 0%,
-      rgba(29, 185, 84, 0.035) 42%,
-      var(--surface) 78%
-    );
+  background: linear-gradient(
+    135deg,
+    rgba(29, 185, 84, 0.13) 0%,
+    rgba(29, 185, 84, 0.035) 42%,
+    var(--surface) 78%
+  );
   border: 1px solid rgba(29, 185, 84, 0.16);
   border-radius: 12px;
   user-select: none;
