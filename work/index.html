@@ -60,7 +60,7 @@
         allow_ad_personalization_signals: false,
       });
     </script>
-    <link rel="stylesheet" href="/style.css?v=20" />
+    <link rel="stylesheet" href="/style.css?v=21" />
   </head>
   <body class="work">
     <a class="skip-link" href="#main">skip to content</a>
@@ -88,6 +88,7 @@
               <p><strong>I built the entire AWS infrastructure for a multi-region DynamoDB cache</strong> to speed up trade processing across North America, Europe and Asia. I used CDK in TypeScript to provision replicas, Lambda functions, access policies and encryption keys, then automated deployment through GitLab CI/CD.</p>
               <p>I switched the Java service to local reads and used Kafka to keep the cache current. In tests, lookup time fell from 38.9 to 1.5 seconds per 100 messages. One trading desk saw <strong>4× higher throughput</strong>.</p>
               <p>I also fixed a bug that generated 100–200 false exceptions a day and cleared over 95% of the backlog.</p>
+              <ul class="tech" aria-label="Tech stack"><li>Java</li><li>TypeScript</li><li>AWS CDK</li><li>DynamoDB</li><li>Lambda</li><li>Kafka</li><li>GitLab CI/CD</li></ul>
             </div>
           </details>
           <details class="job" open>
@@ -97,6 +98,7 @@
             </summary>
             <div class="job-copy">
               <p>I moved foreign exchange calculations to a shared Spark framework and built a REST service for position data. My Python and SQL checks validated around 300 million rows per business day.</p>
+              <ul class="tech" aria-label="Tech stack"><li>Java</li><li>Apache Spark</li><li>Snowflake</li><li>Python</li><li>SQL</li><li>REST</li><li>JUnit</li></ul>
             </div>
           </details>
         </section>

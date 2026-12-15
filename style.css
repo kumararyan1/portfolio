@@ -251,8 +251,8 @@ dialog :is(input, textarea):focus {outline: none; border-color: var(--mint);}
   height: 2px;
   inset: auto 0 4px;
 }
-.home main {flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 0;}
-.home .intro {margin: auto 0; padding-bottom: min(5vh, 48px);}
+main[hidden] {display: none;}
+main:focus {outline: none;}
 main {padding: clamp(30px, 6vh, 76px) 0 56px;}
 .controls {gap: 16px;}
 .controls a {gap: 7px; min-height: 40px;}
@@ -353,6 +353,35 @@ h1, h3, strong, .project-row, .section-head h2 {
   letter-spacing: -.04em;
 }
 .pages {font-weight: 500;}
+.home main {padding-block: 18px 48px;}
+.home .intro {display: grid; align-content: center; min-height: clamp(260px, 38vw, 316px);}
+.home .intro nav {justify-self: start;}
+.overview {margin-top: 42px;}
+.section-head, .feature-title, .latest, .timeline li {
+  display: flex; align-items: center; gap: 12px;
+}
+.section-head {border-bottom: 1px solid var(--line); padding-bottom: 11px; margin-bottom: 18px;}
+.section-head h2 {font-size: 22px; color: var(--ink); text-transform: none; margin: 0;}
+.section-head h2::after {display: none;}
+.section-head a {margin-left: auto; color: var(--mint); font: 12px var(--mono); padding: 5px 0;}
+.section-head a:hover {text-decoration: underline; text-underline-offset: 4px;}
+.timeline {list-style: none; margin: 0; padding: 0;}
+.timeline li {position: relative; padding-left: 22px; font-size: 15px; color: var(--muted);}
+.timeline li + li {margin-top: 18px;}
+.timeline li::before {
+  content: ""; position: absolute; left: 1px; top: calc(50% - 4px);
+  width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--muted);
+}
+.timeline li:first-child::before {background: var(--mint); border-color: var(--mint);}
+.timeline li:first-child::after {
+  content: ""; position: absolute; left: 4.5px; top: calc(50% + 4px);
+  height: calc(100% + 10px); border-left: 1px solid var(--line);
+}
+.timeline strong,.latest strong {font-size: 17px; letter-spacing: -.025em;}
+.latest {justify-content: space-between;}
+.latest time {white-space: nowrap;}
+.featured {display: grid; grid-template-columns: 1fr 1fr; gap: 20px;}
+.feature {min-width: 0; display: flex; flex-direction: column;}
 .shot {display: block; overflow: hidden; border-radius: 10px; position: relative;}
 .shot::after {content: ""; position: absolute; inset: 0; border: 1px solid #8883; border-radius: inherit;}
 .shot img {display: block; width: 100%; aspect-ratio: 1.51; object-fit: cover;}
@@ -366,6 +395,11 @@ h1, h3, strong, .project-row, .section-head h2 {
   border-radius: 4px;
 }
 .shot:focus-visible {outline-offset: -3px;}
+.feature-title {margin: 14px 0 7px; gap: 6px;}
+.feature-title h3 {font-size: 17px; line-height: 1.25; margin: 0 auto 0 0;}
+.feature-title a {font-size: 12px; border: 1px solid var(--line); padding: 2px 7px; border-radius: 6px; white-space: nowrap;}
+.feature-title a:hover {border-color: var(--mint);}
+.feature p {font-size: 14px; color: var(--muted); min-height: 3.1em;}
 .tech {display: flex; flex-wrap: wrap; list-style: none; gap: 6px; margin: 12px 0 0; padding: 0;}
 .tech li {display: flex; align-items: center; gap: 6px; padding: 4px 7px; font: 11px/1.25 var(--mono); border-radius: 6px; border: 1px solid var(--line); color: var(--ink);}
 .feature .tech li {padding-inline: 6px; gap: 4px;}
@@ -375,4 +409,18 @@ h1, h3, strong, .project-row, .section-head h2 {
 @media (prefers-reduced-motion: no-preference) {
   .shot img {transition: transform .3s ease;}
   .shot:not([data-preview="limenex"], [data-preview="reconify"]):hover img {transform: scale(1.03);}
+}
+@media (min-width: 641px) and (max-width: 770px) {
+  .intro nav {gap: 5px; font-size: 14px;}
+  .feature-title h3 {font-size: 15px;}
+}
+@media (max-width: 640px) {
+  .home .intro {display: block;}
+  .featured {grid-template-columns: 1fr; gap: 30px;}
+  .timeline li {display: grid; grid-template-columns: 1fr auto; gap: 1px; font-size: 14px;}
+  .timeline .date {grid-area: 1 / 2; font-size: 11px;}
+  .timeline li > span:first-of-type {grid-column: 1 / -1;}
+  .latest {align-items: flex-start; flex-direction: column; gap: 3px;}
+  .overview {margin-top: 36px;}
+  .section-head h2 {font-size: 20px;}
 }
