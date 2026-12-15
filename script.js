@@ -92,7 +92,7 @@ function scheduleNextPoll() {
 }
 
 async function fetchSpotifyNowPlaying() {
-  if (isFetching) {
+  if (!document.getElementById("now-playing") || isFetching) {
     return;
   }
 
@@ -176,7 +176,7 @@ function notice(text, error = false) {
   feedback.classList.toggle("error", error);
 }
 
-document.querySelector('nav a[aria-haspopup]').addEventListener("click", event => {
+document.querySelector('nav a[aria-haspopup]')?.addEventListener("click", event => {
   if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   if (localPreview) notice("Local preview. Use Open mail app to send a real email.");

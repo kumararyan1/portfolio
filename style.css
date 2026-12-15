@@ -8,6 +8,7 @@
 
 :root {
   color-scheme: dark;
+  --background: #101112;
   --ink: #f1f1ef;
   --muted: #a6a7aa;
   --line: #2c2e30;
@@ -16,13 +17,13 @@
 }
 * {box-sizing: border-box;}
 body {
-  background: #101112;
+  background: var(--background);
   color: var(--ink);
   font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   margin: 0;
 }
-.container {width: min(720px, 88%); margin: 0 auto; padding: clamp(46px, 9vh, 112px) 0 40px;}
+.container {width: min(720px, 88%); margin: auto; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh;}
 p, h1, h2 {margin: 0;}
 strong {font-weight: 550; color: var(--ink);}
 a, summary {color: inherit; text-decoration: none; cursor: pointer;}
@@ -30,9 +31,9 @@ summary {list-style: none;}
 summary::-webkit-details-marker {display: none;}
 a:hover, summary:hover, summary:hover strong, a:hover strong {color: var(--mint);}
 :focus-visible {outline: 2px solid var(--mint); outline-offset: 5px;}
-.sr-only, .skip-link:not(:focus) {position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;}
+.sr-only, .skip-link:not(:focus) {position: absolute; top: 0; left: 0; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;}
 ::selection {background: #335147;}
-header {position: relative;}
+.intro {position: relative;}
 .globe {
   position: absolute;
   width: 26%;
@@ -55,17 +56,17 @@ header {position: relative;}
 }
 .globe:hover span {filter: brightness(1.18);}
 h1 {font-size: clamp(30px, 5vw, 43px); font-weight: 600; letter-spacing: -.05em; line-height: 1.15;}
-.location, h2, .date, .more summary, footer {font: 13px/1.5 var(--mono);}
+.location, h2, .date, footer {font: 13px/1.5 var(--mono);}
 .location {display: flex; align-items: center; gap: 9px; color: var(--muted); margin: 10px 0 23px;}
 .location span {background: var(--mint); width: 7px; height: 7px; border-radius: 50%;}
 .bio {max-width: min(470px, 70%); color: #b9babc; font-size: 18px; line-height: 1.6; letter-spacing: -.012em; text-wrap: pretty;}
-nav {display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 15px;}
-nav a {padding: 4px 0;}
+.intro nav {display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 15px;}
+.intro nav a {padding: 4px 0;}
 .social {display: grid; place-items: center; width: 36px; height: 40px; color: #d2d4d5;}
 .social:first-of-type {margin-left: -8px;}
 .social svg {width: 20px; height: 20px;}
-nav a[href^="mailto:"] {margin-left: 4px; padding: 0 0 0 20px; border-left: 1px solid #414345;}
-nav a[href^="mailto:"]::after {content: '↗'; margin-left: 5px; color: var(--muted);}
+.intro nav a[href^="mailto:"] {margin-left: 4px; padding: 0 0 0 20px; border-left: 1px solid #414345;}
+.intro nav a[href^="mailto:"]::after {content: '↗'; margin-left: 5px; color: var(--muted);}
 section {margin-top: 50px;}
 h2 {display: flex; gap: 18px; align-items: center; color: var(--muted); text-transform: uppercase; letter-spacing: .13em; font-size: 12px; font-weight: 600; margin-bottom: 15px;}
 h2::after {content: ""; height: 1px; background: var(--line); flex: 1;}
@@ -87,15 +88,11 @@ h2::after {content: ""; height: 1px; background: var(--line); flex: 1;}
 .project:nth-of-type(1) .icon {color: #ffcb80;}
 .project:nth-of-type(3) .icon {color: #b7a2fb;}
 .project:nth-of-type(4) .icon {color: #9ac8ef;}
-.more .icon {color: #9ac8ef;}
 .project svg {stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; fill: none; width: 23px; height: 23px;}
 .project .arrow {width: 18px; flex: none; color: #919397; margin-left: auto;}
-a:hover .arrow, nav a:hover::after {color: var(--mint);}
-.more summary {padding: 10px 0; width: fit-content; display: flex; align-items: center; gap: 9px; color: var(--muted);}
-.more summary:hover {color: var(--mint);}
-.more summary::before, .job summary::after {content: '+'; font: 19px/1 var(--mono); color: var(--muted);}
-.more[open] summary::before, .job[open] summary::after {content: '−';}
-.more:not([open]) .open, .more[open] .closed {display: none;}
+a:hover .arrow, .intro nav a:hover::after {color: var(--mint);}
+.job summary::after {content: '+'; font: 19px/1 var(--mono); color: var(--muted);}
+.job[open] summary::after {content: '−';}
 .date {margin-left: auto; color: var(--muted); white-space: nowrap;}
 .job-copy {
   margin: 4px 0 20px 3px;
@@ -105,7 +102,7 @@ a:hover .arrow, nav a:hover::after {color: var(--mint);}
 }
 .job p + p {margin-top: 12px;}
 .job p { font-size: 15px; color: #c7c8cb;}
-footer {justify-content: space-between; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; color: var(--muted);}
+footer {justify-content: space-between; border-top: 1px solid var(--line); margin-top: auto; padding: 17px 0 24px; color: var(--muted);}
 .now-playing {
   margin-top: 40px;
   font-family: var(--mono);
@@ -264,9 +261,9 @@ footer {justify-content: space-between; border-top: 1px solid var(--line); margi
   }
 }
 @media (max-width: 640px) {
-  .container {padding-top: 40px;}
+
   .globe {width: 23%; top: 0;}
-  nav {gap: 8px; font-size: 14px; flex-wrap: wrap;}
+  .intro nav {gap: 8px; font-size: 14px; flex-wrap: wrap;}
   footer {flex-wrap: wrap;}
   h1 {font-size: clamp(23px, 6.6vw, 34px);}
   .bio {max-width: 100%; font-size: 16px;}
@@ -317,7 +314,7 @@ dialog input, dialog textarea {
   margin-top: 6px;
   width: 100%;
   border: 1px solid #363a39;
-  background: #101112;
+  background: var(--background);
   padding: 10px 12px;
   border-radius: 8px;
   color: var(--ink);
@@ -341,11 +338,111 @@ dialog :is(input, textarea):focus {outline: none; border-color: var(--mint);}
   a:hover .icon {border-color: color-mix(in srgb, currentColor 40%, transparent);}
   dialog[open] {animation: appear .22s ease-out;}
   dialog[open]::backdrop {animation: fade .2s ease-out;}
-  header, main {animation: appear .36s ease-out backwards;}
-  main {animation-delay: .06s;}
+  main {animation: appear .36s ease-out backwards;}
+
 }
 @keyframes appear {from {opacity: 0; transform: translateY(7px);}}
 @keyframes fade {from {opacity: 0;}}
 @media (prefers-reduced-motion: reduce) {
   .now-playing-equalizer i {animation: none;}
+}
+
+/* Shared navigation and footer */
+.top, .brand, .pages, .controls, .controls a, .controls button {
+  display: flex;
+  align-items: center;
+}
+.top {justify-content: space-between; padding: 36px 0 20px; gap: 14px;}
+.brand {font: 600 17px var(--mono); letter-spacing: -.05em; gap: 9px;}
+.brand span {color: var(--mint); font-weight: 700;}
+.pages {gap: clamp(16px, 3vw, 32px); font-size: 15px; color: var(--muted);}
+.pages a {padding: 10px 0; position: relative;}
+.pages [aria-current] {color: var(--ink);}
+.pages [aria-current]::after {
+  content: "";
+  position: absolute;
+  background: var(--mint);
+  height: 2px;
+  inset: auto 0 4px;
+}
+main {padding: clamp(30px, 6vh, 76px) 0 56px;}
+.home main {flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 0;}
+.home .intro {margin: auto 0;}
+.home .now-playing {margin: clamp(26px, 6vh, 76px) 0 10px;}
+.controls {gap: 16px;}
+.controls a {gap: 7px; min-height: 40px;}
+.controls svg {width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;}
+.controls button {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  cursor: pointer;
+}
+.controls button:hover {color: var(--mint); border-color: currentColor;}
+.moon, [data-theme="light"] .sun {display: none;}
+[data-theme="light"] .moon {display: block;}
+.projects, .entry {margin-top: 32px;}
+.entry {display: grid; gap: 6px; color: var(--muted); padding: 26px 0; border-block: 1px solid var(--line);}
+.entry strong {font-size: 22px; letter-spacing: -.025em;}
+.entry:hover span {color: var(--ink);}
+time, article > a {font: 13px var(--mono); color: var(--muted);}
+article h1 {margin: 24px 0 12px;}
+article p {font-size: 18px; line-height: 1.75; margin-top: 22px; max-width: 64ch;}
+article p a {color: var(--mint); text-decoration: underline; text-underline-offset: 4px;}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #fff;
+  --ink: #181c1d;
+  --muted: #5f6668;
+  --line: #dfe5e2;
+  --mint: #12724f;
+}
+[data-theme="light"] ::selection {background: #c6efdd;}
+[data-theme="light"] :is(.bio,.job p,.social:not(:hover),.project:hover .description) {color: #40484a;}
+[data-theme="light"] .globe span {background-image: linear-gradient(135deg, #317e63, #116341 48%, #254f40);}
+[data-theme="light"] .job-copy, [data-theme="light"] .intro nav a {border-color: #d3ded9;}
+[data-theme="light"] .now-playing {
+  --surface: #f8fbf9;
+  --surface-2: #e1f5e8;
+  --accent: #117842;
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --text-dim: #46574b;
+}
+[data-theme="light"] .project .icon {color: #12654c;}
+[data-theme="light"] .project:nth-of-type(1) .icon {color: #995a00;}
+[data-theme="light"] .project:nth-of-type(3) .icon {color: #684eb3;}
+[data-theme="light"] .project:nth-of-type(4) .icon {color: #216491;}
+[data-theme="light"] dialog {background: white; border-color: var(--line);}
+[data-theme="light"] dialog :is(input, textarea):not(:focus) {border-color: #cdd4d1;}
+[data-theme="light"] .compose-actions button {color: white; background: #12654c;}
+[data-theme="light"] #feedback.error {color: #982c21;}
+@media (max-width: 640px) {
+  .top {padding: 20px 0 12px;}
+  .brand {font-size: 15px;}
+  .pages {font-size: 14px; gap: 16px;}
+  .home .now-playing {margin: 22px 0 0;}
+  footer {padding: 12px 0 16px;}
+  .controls {gap: 12px;}
+  article p {font-size: 16px;}
+}
+@media (max-width: 500px) {
+  .brand {font-size: 0; gap: 0;}
+  .brand span {font-size: 17px;}
+  .pages {gap: clamp(12px, 4vw, 20px);}
+}
+@media (max-height: 640px) {
+  .home .top, .home footer {padding-block: 8px;}
+  .home main {padding: 10px 0;}
+  .home .now-playing {margin: 14px 0 0;}
+  .home .location {margin-bottom: 12px;}
+  .home .intro nav {margin-top: 8px;}
+}
+@media (prefers-reduced-motion: no-preference) {
+  body, .controls button, footer {transition: background-color .2s ease, color .2s ease, border-color .2s ease;}
 }

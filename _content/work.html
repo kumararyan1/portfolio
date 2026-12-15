@@ -1,0 +1,28 @@
+<h1>Work</h1>
+        <section aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Experience</h2>
+          <details class="job" open>
+            <summary>
+              <span><strong>Goldman Sachs</strong><span class="description">Engineering Analyst · Revenue Engineering</span></span>
+              <span class="date">Jul 2025 – Present</span>
+            </summary>
+            <div class="job-copy">
+              <p><strong>I built the entire AWS infrastructure for a multi-region DynamoDB cache</strong> to speed up trade processing across North America, Europe and Asia. I used CDK in TypeScript to provision replicas, Lambda functions, access policies and encryption keys, then automated deployment through GitLab CI/CD.</p>
+              <p>I switched the Java service to local reads and used Kafka to keep the cache current. In tests, lookup time fell from 38.9 to 1.5 seconds per 100 messages. One trading desk saw <strong>4× higher throughput</strong>.</p>
+              <p>I also fixed a bug that generated 100–200 false exceptions a day and cleared over 95% of the backlog.</p>
+            </div>
+          </details>
+          <details class="job" open>
+            <summary>
+              <span><strong>Goldman Sachs</strong><span class="description">Summer Analyst · Software Engineering</span></span>
+              <span class="date">May – Jul 2024</span>
+            </summary>
+            <div class="job-copy">
+              <p>I moved foreign exchange calculations to a shared Spark framework and built a REST service for position data. My Python and SQL checks validated around 300 million rows per business day.</p>
+            </div>
+          </details>
+        </section>
+        <section aria-labelledby="education-heading">
+          <h2 id="education-heading">Education</h2>
+          <div class="school"><span><strong>IIIT Delhi</strong><span class="description">B.Tech. in Computer Science and Biosciences</span></span><span class="date">2021 – 2025</span></div>
+        </section>

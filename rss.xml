@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+  <title>Kumar Aryan Singh · Blog</title><link>https://airon.sh/blog/</link>
+  <atom:link href="https://airon.sh/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>Notes on engineering and the tools I build.</description>
+  <item><title>What’s keeping your Mac awake?</title><link>https://airon.sh/blog/reading-battery-drain/</link><guid>https://airon.sh/blog/reading-battery-drain/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate><description>How Battdoctor looks beyond CPU usage to explain a short battery life.</description></item>
+</channel></rss>
