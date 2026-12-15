@@ -45,11 +45,15 @@ const rows = projects.map((p,i)=>{
     </div>
   </li>`;
 }).join("\n");
+const emptyBlog = '<p class="typing-note">[<span>procastinating...</span>]</p>';
 const newest = posts[0];
 const latest = newest ? `<section class="overview">
   <div class="section-head"><h2>Latest post</h2><a href="/blog/">Blog →</a></div>
   <a class="latest" href="/blog/${escape(newest.slug)}/"><strong>${escape(newest.title)}</strong>${time(newest)}</a>
-</section>` : "";
+</section>` : `<section class="overview">
+  <div class="section-head"><h2>Blog</h2></div>
+  ${emptyBlog}
+</section>`;
 
 const pages = {home:"/",work:"/work/",blog:"/blog/",projects:"/projects/"};
 const urls = [];
@@ -82,7 +86,7 @@ for (const p of posts) {
   items.push(`  <item><title>${title}</title><link>${url}</link><guid>${url}</guid>
     <pubDate>${date(p).toUTCString()}</pubDate><description>${summary}</description></item>`);
 }
-render("blog","Blog","Notes on engineering and the tools I build.",'<h1>Blog</h1>'+entries.join("\n"));
+render("blog","Blog","Notes on engineering and the tools I build.",'<h1>Blog</h1>'+(entries.join("\n") || emptyBlog));
 // Keep each URL independently usable. Other views are inert until JS mounts them.
 for (const current of views) {
   const templates = views.filter(view => view !== current).map(view =>

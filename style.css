@@ -424,3 +424,22 @@ h1, h3, strong, .project-row, .section-head h2 {
   .overview {margin-top: 36px;}
   .section-head h2 {font-size: 20px;}
 }
+
+/* Replaced by the latest post as soon as the feed has an entry. */
+.typing-note {
+  display: flex;
+  align-items: baseline;
+  color: var(--mint);
+  font: 500 clamp(18px, 3vw, 23px)/1.5 var(--mono);
+  letter-spacing: normal;
+}
+.blog .typing-note {margin-top: 32px;}
+.typing-note span {overflow: hidden; white-space: nowrap;}
+@media (prefers-reduced-motion: no-preference) {
+  .typing-note span {animation: type-note 5s steps(17, end) infinite;}
+  @keyframes type-note {
+    0%, 8% {width: 0;}
+    48%, 89% {width: 17ch;}
+    100% {width: 0;}
+  }
+}

@@ -1,16 +1,1 @@
-[
-  {
-    "slug": "reading-battery-drain",
-    "title": "What’s keeping your Mac awake?",
-    "date": "2026-12-15",
-    "summary": "How Battdoctor looks beyond CPU usage to explain a short battery life.",
-    "body": [
-      "A Mac can sit on a desk all afternoon with almost nothing happening on screen and still lose a surprising amount of charge. A quick look at CPU usage might tell you what’s busy right now. It won’t tell you whether the machine ever went to sleep.",
-      "One place to look is a power assertion. That’s a request an app makes to macOS to keep the computer or display awake. It makes sense during a video call. It’s worth investigating if the call ended an hour ago.",
-      "Run pmset -g assertions in Terminal and look for processes holding an assertion that prevents idle sleep. If you recognize one, close the app when it’s safe to do so and check again. A single assertion is a clue, not proof of a problem.",
-      "Battdoctor puts those clues next to process history, memory pressure and battery readings. It ranks likely causes and generates an offline report. The estimates are useful for deciding what to check first, even when the system can’t tell you exactly how many watts each app used."
-    ],
-    "link": "https://github.com/kumararyan1/battdoctor",
-    "linkText": "Explore Battdoctor on GitHub"
-  }
-]
+[]
