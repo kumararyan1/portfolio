@@ -162,3 +162,73 @@ for (const details of document.querySelectorAll("details")) {
     };
   });
 }
+
+const dialog = document.querySelector("#contact");
+const form = document.querySelector("#compose");
+const feedback = document.querySelector("#feedback");
+const send = form.querySelector('[type="submit"]');
+const mailApp = document.querySelector("#mail-app");
+const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+const contactURL = new URL("/contact", NOW_PLAYING_URL);
+
+function notice(text, error = false) {
+  feedback.textContent = text;
+  feedback.classList.toggle("error", error);
+}
+
+document.querySelector('nav a[aria-haspopup]').addEventListener("click", event => {
+  if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  if (localPreview) notice("Local preview. Use Open mail app to send a real email.");
+  dialog.showModal();
+});
+dialog.querySelector(".close").onclick = () => dialog.close();
+dialog.addEventListener("click", event => {
+  if (event.target === dialog && !dialog.matches(":hover")) dialog.close();
+});
+form.addEventListener("input", () => {
+  if (!localPreview && !send.disabled) notice("");
+  form.elements.message.setCustomValidity("");
+});
+mailApp.addEventListener("click", () => {
+  const {subject, message} = form.elements;
+  mailApp.href = "mailto:karyansingh06@gmail.com?subject=" +
+    encodeURIComponent(subject.value) + "&body=" + encodeURIComponent(message.value);
+});
+if (localPreview) send.textContent = "Check draft";
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (send.disabled) return;
+  const data = Object.fromEntries(new FormData(form));
+  if (!data.message.trim()) {
+    form.elements.message.setCustomValidity("Enter a message.");
+    form.reportValidity();
+    return;
+  }
+  if (localPreview) {
+    notice("Draft looks good. Nothing was sent from localhost.");
+    return;
+  }
+  send.disabled = true;
+  form.querySelectorAll("input,textarea").forEach(field => field.readOnly = true);
+  notice("Sending…");
+  try {
+    const res = await fetch(contactURL, {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(data), signal: AbortSignal.timeout(15000),
+    });
+    if (res.status === 429) {
+      notice("Too many messages. Please wait a minute and try again.", true);
+      return;
+    }
+    if (!res.ok || !(await res.json()).sent) throw new Error("Not confirmed");
+    form.reset();
+    mailApp.href = "mailto:karyansingh06@gmail.com";
+    notice("Message sent. Thanks for getting in touch!");
+  } catch {
+    notice("Delivery couldn’t be confirmed. Your draft is here. Try again or open your mail app.", true);
+  } finally {
+    send.disabled = false;
+    form.querySelectorAll("input,textarea").forEach(field => field.readOnly = false);
+  }
+});
