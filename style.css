@@ -299,3 +299,8 @@ article p a {color: var(--mint); text-decoration: underline; text-underline-offs
   .social {width: 31px;}
   .resume-bar {gap: 6px;}
 }
+
+/* Align the visible K with the terminal mark at desktop heading sizes. */
+@media (min-width: 741px) {
+  .intro h1 {text-indent: -1px;}
+}
