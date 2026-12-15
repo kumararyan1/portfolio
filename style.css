@@ -380,3 +380,11 @@ article p a {color: var(--mint); text-decoration: underline; text-underline-offs
 @media (min-width: 741px) {
   .intro h1 {text-indent: -1px;}
 }
+
+/* Official Model Context Protocol mark, used as a filled logo. */
+.project-art .project-logo {
+  width: 72px;
+  height: 72px;
+  fill: currentColor;
+  stroke: none;
+}
