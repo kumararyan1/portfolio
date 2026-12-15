@@ -38,8 +38,8 @@ a:hover, summary:hover, summary:hover strong, a:hover strong {color: var(--mint)
 .intro {position: relative;}
 .globe {
   position: absolute;
-  width: 26%;
-  top: 6px;
+  width: 43%;
+  top: 50%; transform: translateY(-50%);
   right: 0;
   padding: 0;
   border: 0;
@@ -48,20 +48,11 @@ a:hover, summary:hover, summary:hover strong, a:hover strong {color: var(--mint)
   cursor: pointer;
   container-type: inline-size;
 }
-.globe span {
-  display: block;
-  white-space: pre;
-  font: 600 4cqw/1.17 var(--mono);
-  background: linear-gradient(135deg, #d7ffdf, #8cdcb1 48%, #478976);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.globe:hover span {filter: brightness(1.18);}
-h1 {font-size: clamp(30px, 5vw, 43px); font-weight: 600; letter-spacing: -.05em; line-height: 1.15;}
+@media (min-width: 641px) { .intro h1 {font-size: clamp(30px, 5vw, 43px); font-weight: 600; letter-spacing: -.05em; line-height: 1.15;}
 .location, h2, .date, footer {font: 13px/1.5 var(--mono);}
 .location {display: flex; align-items: center; gap: 9px; color: var(--muted); margin: 10px 0 23px;}
 .location span {background: var(--mint); width: 7px; height: 7px; border-radius: 50%;}
-.bio {max-width: min(470px, 70%); color: #b9babc; font-size: 18px; line-height: 1.6; letter-spacing: -.012em; text-wrap: pretty;}
+.bio {max-width: 53%; color: #b9babc; font-size: 17px; line-height: 1.6; letter-spacing: -.012em; text-wrap: pretty;}
 .intro nav {display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 15px;}
 .intro nav a {padding: 4px 0;}
 .social {display: grid; place-items: center; width: 36px; height: 40px; color: #d2d4d5;}
@@ -181,7 +172,7 @@ a.project-card:hover .arrow {color: var(--mint); transform: translate(2px, -2px)
 footer {justify-content: space-between; border-top: 1px solid var(--line); margin-top: auto; padding: 17px 0 24px; color: var(--muted);}
 @media (max-width: 640px) {
 
-  .globe {width: 23%; top: 0;}
+  .globe {position: relative; top: auto; transform: none; display: block; width: min(74%, 265px, 34svh); margin: 0 auto 22px;}
   .intro nav {gap: 8px; font-size: 14px; flex-wrap: wrap;}
   footer {flex-wrap: wrap;}
   h1 {font-size: clamp(23px, 6.6vw, 34px);}
@@ -313,7 +304,6 @@ article p a {color: var(--mint); text-decoration: underline; text-underline-offs
 }
 [data-theme="light"] ::selection {background: #c6efdd;}
 [data-theme="light"] :is(.bio,.job p,.social:not(:hover)) {color: #40484a;}
-[data-theme="light"] .globe span {background-image: linear-gradient(135deg, #317e63, #116341 48%, #254f40);}
 [data-theme="light"] .job-copy, [data-theme="light"] .intro nav a {border-color: #d3ded9;}
 [data-theme="light"] a.project-card:hover {border-color: #9fb3ab;}
 [data-theme="light"] a.project-card:hover .description {color: #40484a;}

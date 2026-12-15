@@ -18,7 +18,7 @@ function render(page, title, description, content, path = pages[page]) {
   ).join("\n          ");
   const url = base + path;
   const tokens = {page, nav, url, title: escape(title ? title+" · "+author : author),
-    description: escape(description), content, globe:page==="home"?'<script src="/globe.js"></script>':""};
+    description: escape(description), content, globe:page==="home"?'<script src="/globe.js?v=3"></script>':""};
   const output = layout.replace(/{{(\w+)}}/g, (_, key) => tokens[key]).replace(/ +$/gm, "");
   mkdirSync("."+path, {recursive:true});
   writeFileSync("."+path+"index.html",output+"\n");
