@@ -1,0 +1,156 @@
+[
+  {
+    "name": "Where Did My Tax Go?",
+    "category": "Public data",
+    "description": "See how India’s Union Budget allocates each rupee of tax you pay.",
+    "stack": [
+      "JavaScript",
+      "CSS",
+      "Vite",
+      "SVG",
+      "Canvas",
+      "Vitest",
+      "Playwright"
+    ],
+    "image": "where-did-my-tax-go",
+    "links": [
+      [
+        "Live",
+        "https://kumararyan1.github.io/india-tax-rupee/"
+      ],
+      [
+        "Code",
+        "https://github.com/kumararyan1/india-tax-rupee"
+      ]
+    ]
+  },
+  {
+    "name": "Battdoctor",
+    "category": "macOS",
+    "description": "Track battery drain and identify power-hungry apps on your Mac.",
+    "stack": [
+      "Swift",
+      "SwiftUI",
+      "Python",
+      "SQLite",
+      "AppKit",
+      "Combine",
+      "Typer",
+      "Rich",
+      "Jinja2",
+      "Plotly"
+    ],
+    "image": "battdoctor",
+    "links": [
+      [
+        "Code",
+        "https://github.com/kumararyan1/battdoctor"
+      ]
+    ]
+  },
+  {
+    "name": "Reconify",
+    "category": "Data tools",
+    "description": "Compare profit and loss data in CSV and Excel files to find mismatched cells.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "ExcelJS",
+      "Papa Parse"
+    ],
+    "image": "reconify",
+    "links": [
+      [
+        "Live",
+        "https://kumararyan1.github.io/reconify/"
+      ],
+      [
+        "Code",
+        "https://github.com/kumararyan1/reconify"
+      ]
+    ]
+  },
+  {
+    "name": "LiMeNEx",
+    "category": "Research",
+    "description": "Explore the links between genes and lipid metabolism. Published in Nucleic Acids Research.",
+    "stack": [
+      "Python",
+      "Dash",
+      "Flask",
+      "React"
+    ],
+    "image": "limenex",
+    "links": [
+      [
+        "Paper",
+        "https://academic.oup.com/nar/article/54/W1/W374/8709442"
+      ]
+    ]
+  },
+  {
+    "name": "MCP Tool Server",
+    "category": "Developer tools",
+    "description": "Calculate loan payments and compound interest with Python tools exposed through MCP.",
+    "stack": [
+      "Python",
+      "MCP"
+    ],
+    "scene": "network",
+    "links": []
+  },
+  {
+    "name": "SurvivorGen",
+    "category": "Machine learning",
+    "description": "A team research project using decision trees to model breast cancer survival.",
+    "stack": [
+      "Python",
+      "pandas",
+      "scikit-learn"
+    ],
+    "scene": "tree",
+    "links": [
+      [
+        "Code",
+        "https://github.com/kumararyan1/SurvivorGen"
+      ]
+    ]
+  },
+  {
+    "name": "BigMango",
+    "category": "Marketplace",
+    "description": "A marketplace where sellers list products and buyers browse and place orders.",
+    "stack": [
+      "Python",
+      "MySQL",
+      "MySQL Connector/Python"
+    ],
+    "scene": "bag",
+    "links": [
+      [
+        "Code",
+        "https://github.com/kumararyan1/BigMango"
+      ]
+    ]
+  },
+  {
+    "name": "Tank Wars",
+    "category": "Game",
+    "description": "A desktop game built with Java and LibGDX.",
+    "stack": [
+      "Java",
+      "libGDX",
+      "LWJGL 3",
+      "Gradle"
+    ],
+    "scene": "game",
+    "links": [
+      [
+        "Code",
+        "https://github.com/kumararyan1/Tank-Wars"
+      ]
+    ]
+  }
+]
