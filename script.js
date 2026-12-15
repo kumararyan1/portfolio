@@ -39,7 +39,7 @@ function notice(text, error = false) {
   feedback.classList.toggle("error", error);
 }
 
-document.querySelector('nav a[aria-haspopup]')?.addEventListener("click", event => {
+document.querySelector('nav a[href^="mailto:"]')?.addEventListener("click", event => {
   if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   if (localPreview) notice("Local preview. Use Open mail app to send a real email.");
@@ -95,3 +95,27 @@ form.addEventListener("submit", async event => {
     form.querySelectorAll("input,textarea").forEach(field => field.readOnly = false);
   }
 });
+
+const resume = document.querySelector("#resume");
+if (resume?.showModal) {
+  const sheet = resume.querySelector(".sheet");
+  const zoom = sheet.querySelector("button");
+  const image = sheet.querySelector("img");
+  document.querySelector("#view-resume").addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!image.src) image.src = image.dataset.src;
+    resume.showModal();
+    sheet.scrollTo(0, 0);
+  });
+  resume.querySelector(".close").onclick = () => resume.close();
+  resume.addEventListener("click", event => {
+    if (event.target === resume) resume.close();
+  });
+  function setZoom(active) {
+    zoom.setAttribute("aria-pressed", String(active));
+    zoom.setAttribute("aria-label", active ? "Zoom out" : "Zoom in");
+  }
+  zoom.onclick = () => setZoom(zoom.getAttribute("aria-pressed") !== "true");
+  resume.addEventListener("close", () => setZoom(false));
+}
