@@ -24,7 +24,7 @@ function render(page, title, description, content, path = pages[page]) {
   writeFileSync("."+path+"index.html",output+"\n");
   urls.push(url);
 }
-render("home","","Software engineer interested in financial markets and the distributed systems that power them.",read("home.html"));
+render("home","","Software engineer. I’m interested in financial markets and the distributed systems that power them.",read("home.html"));
 render("work","Work","Engineering experience at Goldman Sachs and education at IIIT Delhi.",read("work.html"));
 render("projects","Projects","Projects in developer tools, public data and bioinformatics.",read("projects.html"));
 const entries = [];
