@@ -1,3 +1,5 @@
+import { contact } from "./contact.mjs";
+
 const TOKEN_URL = "https://accounts.spotify.com/api/token";
 const API_ROOT = "https://api.spotify.com/v1";
 const CACHE_SECONDS = 10;
@@ -132,6 +134,7 @@ async function getNowPlaying(env) {
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname === "/contact") return contact(request, env);
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
