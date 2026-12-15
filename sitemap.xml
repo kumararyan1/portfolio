@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://airon.sh/</loc>
-    <lastmod>2026-11-04</lastmod>
-  </url>
+  <url><loc>https://airon.sh/</loc></url>
+  <url><loc>https://airon.sh/work/</loc></url>
+  <url><loc>https://airon.sh/projects/</loc></url>
+  <url><loc>https://airon.sh/blog/reading-battery-drain/</loc></url>
+  <url><loc>https://airon.sh/blog/</loc></url>
 </urlset>

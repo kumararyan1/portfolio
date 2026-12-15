@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="alternate" type="application/rss+xml" title="Kumar Aryan Singh" href="/rss.xml">
+    <script src="/theme.js"></script>
+    <meta name="theme-color" content="#101112" />
+    <meta
+      name="description"
+      content="Engineering experience at Goldman Sachs and education at IIIT Delhi."
+    />
+    <link rel="canonical" href="https://airon.sh/work/" />
+    <link
+      rel="preload"
+      href="/fonts/source-code-pro-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kumar Aryan Singh" />
+    <meta property="og:url" content="https://airon.sh/work/" />
+    <meta property="og:title" content="Work · Kumar Aryan Singh" />
+    <meta
+      property="og:description"
+      content="Engineering experience at Goldman Sachs and education at IIIT Delhi."
+    />
+    <meta property="og:image" content="https://airon.sh/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Kumar Aryan Singh - Software engineer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@aironsingh" />
+    <meta name="twitter:creator" content="@aironsingh" />
+    <meta name="twitter:title" content="Work · Kumar Aryan Singh" />
+    <meta
+      name="twitter:description"
+      content="Engineering experience at Goldman Sachs and education at IIIT Delhi."
+    />
+    <meta name="twitter:image" content="https://airon.sh/og-image.png" />
+    <title>Work · Kumar Aryan Singh</title>
+    <link rel="icon" href="/favicon.ico" />
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-088RTFWX92"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-088RTFWX92", {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+    </script>
+    <link rel="stylesheet" href="/style.css?v=14" />
+  </head>
+  <body class="work">
+    <a class="skip-link" href="#main">skip to content</a>
+    <div class="container">
+      <header class="top">
+        <a class="brand" href="/" aria-label="airon.sh home"><span aria-hidden="true">&gt;_</span> airon.sh</a>
+        <nav class="pages" aria-label="Main"><a href="/">Home</a>
+          <a href="/work/" aria-current="page">Work</a>
+          <a href="/blog/">Blog</a>
+          <a href="/projects/">Projects</a></nav>
+      </header>
+      <main id="main">
+        <h1>Work</h1>
+        <section aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Experience</h2>
+          <details class="job" open>
+            <summary>
+              <span><strong>Goldman Sachs</strong><span class="description">Engineering Analyst · Revenue Engineering</span></span>
+              <span class="date">Jul 2025 – Present</span>
+            </summary>
+            <div class="job-copy">
+              <p><strong>I built the entire AWS infrastructure for a multi-region DynamoDB cache</strong> to speed up trade processing across North America, Europe and Asia. I used CDK in TypeScript to provision replicas, Lambda functions, access policies and encryption keys, then automated deployment through GitLab CI/CD.</p>
+              <p>I switched the Java service to local reads and used Kafka to keep the cache current. In tests, lookup time fell from 38.9 to 1.5 seconds per 100 messages. One trading desk saw <strong>4× higher throughput</strong>.</p>
+              <p>I also fixed a bug that generated 100–200 false exceptions a day and cleared over 95% of the backlog.</p>
+            </div>
+          </details>
+          <details class="job" open>
+            <summary>
+              <span><strong>Goldman Sachs</strong><span class="description">Summer Analyst · Software Engineering</span></span>
+              <span class="date">May – Jul 2024</span>
+            </summary>
+            <div class="job-copy">
+              <p>I moved foreign exchange calculations to a shared Spark framework and built a REST service for position data. My Python and SQL checks validated around 300 million rows per business day.</p>
+            </div>
+          </details>
+        </section>
+        <section aria-labelledby="education-heading">
+          <h2 id="education-heading">Education</h2>
+          <div class="school"><span><strong>IIIT Delhi</strong><span class="description">B.Tech. in Computer Science and Biosciences</span></span><span class="date">2021 – 2025</span></div>
+        </section>
+      </main>
+      <footer>
+        <span>© Kumar Aryan Singh</span>
+        <div class="controls">
+          <a href="/rss.xml" type="application/rss+xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS</a>
+          <button id="theme" type="button" aria-label="Switch to light mode">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kumar Aryan Singh",
+        "url": "https://airon.sh/",
+        "jobTitle": "Software Engineer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Goldman Sachs"
+        },
+        "sameAs": [
+          "https://github.com/kumararyan1",
+          "https://www.linkedin.com/in/kumararyan1",
+          "https://x.com/aironsingh"
+        ]
+      }
+    </script>
+    <dialog id="contact" aria-labelledby="compose-title">
+      <form id="compose">
+        <div class="compose-head">
+          <h3 id="compose-title">Send me a message</h3>
+          <button type="button" aria-label="Close" class="close">×</button>
+        </div>
+        <p>To <a href="mailto:karyansingh06@gmail.com">karyansingh06@gmail.com</a></p>
+        <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254" autofocus placeholder="you@example.com"></label>
+        <label>Subject<input name="subject" maxlength="120" placeholder="What’s on your mind?"></label>
+        <label>Message<textarea name="message" required rows="5" maxlength="5000" placeholder="Write your message…"></textarea></label>
+        <input name="website" hidden tabindex="-1" autocomplete="off">
+        <div role="status" id="feedback"></div>
+        <div class="compose-actions">
+          <a id="mail-app" href="mailto:karyansingh06@gmail.com">Open mail app ↗</a>
+          <button type="submit">Send message</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/script.js?v=9"></script>
+  </body>
+</html>
