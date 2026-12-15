@@ -1,3 +1,74 @@
+// Mount each view once so its controls and state survive navigation.
+function enableNavigation() {
+  const initial = document.querySelector("#main");
+  const path = location.pathname.replace(/index\.html$/, "");
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const description = document.querySelector('meta[name="description"]');
+  const routes = new Map([[path, {
+    main: initial, page: document.body.className, title: document.title, description: description.content
+  }]]);
+  for (const template of document.querySelectorAll("template[data-path]")) {
+    const main = document.adoptNode(template.content.querySelector("main"));
+    routes.set(template.dataset.path, {...template.dataset, main});
+    initial.after(main);
+    template.remove();
+  }
+
+  let current = initial;
+  let entry = 0;
+  const offsets = new Map();
+  history.replaceState({entry}, "");
+  history.scrollRestoration = "manual";
+  window.addEventListener("scroll", () => offsets.set(entry, scrollY), {passive:true});
+
+  function show(url, top) {
+    const view = routes.get(url.pathname);
+    document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
+    current.hidden = true;
+    current.removeAttribute("id");
+    current = view.main;
+    document.body.className = view.page;
+    current.id = "main";
+    current.hidden = false;
+    document.title = view.title;
+    description.content = view.description;
+    canonical.href = new URL(url.pathname, canonical.href).href;
+    for (const meta of document.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]')) {
+      const key = (meta.getAttribute("property") || meta.name).split(":")[1];
+      if (key === "url") meta.content = canonical.href;
+      if (key === "title" || key === "description") meta.content = view[key];
+    }
+    for (const link of document.querySelectorAll(".pages a")) {
+      if (link.pathname === url.pathname) link.setAttribute("aria-current", "page");
+      else if (link.pathname === "/blog/" && view.page === "blog") link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+    if (!document.activeElement.closest(".top")) current.focus({preventScroll:true});
+    window.scrollTo({top, behavior:"instant"});
+    document.dispatchEvent(new Event("viewchange"));
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || link.target || link.hasAttribute("download")) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || url.search || url.hash || !routes.has(url.pathname)) return;
+    event.preventDefault();
+    if (url.href !== location.href) {
+      offsets.set(entry, scrollY);
+      history.pushState({entry:++entry}, "", url);
+    }
+    show(url, 0);
+  });
+  window.addEventListener("popstate", event => {
+    if (!routes.has(location.pathname) || event.state?.entry == null) return;
+    entry = event.state.entry;
+    show(location, offsets.get(entry) || 0);
+  });
+}
+enableNavigation();
+
 // Animate from the current height, including when a click reverses a transition.
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 for (const details of document.querySelectorAll("details")) {

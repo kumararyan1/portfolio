@@ -60,7 +60,7 @@
         allow_ad_personalization_signals: false,
       });
     </script>
-    <link rel="stylesheet" href="/style.css?v=21" />
+    <link rel="stylesheet" href="/style.css?v=23" />
   </head>
   <body class="{{page}}">
     <a class="skip-link" href="#main">skip to content</a>
@@ -69,7 +69,7 @@
         <a class="brand" href="/" aria-label="airon.sh home"><span aria-hidden="true">&gt;_</span> airon.sh</a>
         <nav class="pages" aria-label="Main">{{nav}}</nav>
       </header>
-      <main id="main">
+      <main id="main" tabindex="-1">
         {{content}}
       </main>
       <footer>
@@ -119,7 +119,9 @@
         </div>
       </form>
     </dialog>
-    {{globe}}
-    <script src="/script.js?v=10"></script>
+    {{templates}}
+    <script src="/script.js?v=11"></script>
+    <script src="/globe.js?v=3"></script>
+    <script src="/projects.js?v=3"></script>
   </body>
 </html>

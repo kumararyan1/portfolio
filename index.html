@@ -60,7 +60,7 @@
         allow_ad_personalization_signals: false,
       });
     </script>
-    <link rel="stylesheet" href="/style.css?v=21" />
+    <link rel="stylesheet" href="/style.css?v=23" />
   </head>
   <body class="home">
     <a class="skip-link" href="#main">skip to content</a>
@@ -72,7 +72,7 @@
           <a href="/blog/">Blog</a>
           <a href="/projects/">Projects</a></nav>
       </header>
-      <main id="main">
+      <main id="main" tabindex="-1">
         <div class="intro">
         <button class="globe" type="button" hidden><span aria-hidden="true"></span></button>
         <h1>Kumar Aryan Singh</h1>
@@ -176,7 +176,178 @@
         </div>
       </form>
     </dialog>
+    <template data-path="/work/" data-page="work" data-title="Work · Kumar Aryan Singh" data-description="Engineering experience at Goldman Sachs and education at IIIT Delhi.">
+      <main hidden tabindex="-1"><div class="work-heading">
+          <h1>Work</h1>
+          <a class="download" href="/resume.pdf" download="Kumar_Aryan_Singh_Resume.pdf">↓ Download résumé</a>
+        </div>
+        <section aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Experience</h2>
+          <details class="job" open>
+            <summary>
+              <span><strong>Goldman Sachs</strong><span class="description">Engineering Analyst · Revenue Engineering</span></span>
+              <span class="date">Jul 2025 – Present</span>
+            </summary>
+            <div class="job-copy">
+              <p><strong>I built the entire AWS infrastructure for a multi-region DynamoDB cache</strong> to speed up trade processing across North America, Europe and Asia. I used CDK in TypeScript to provision replicas, Lambda functions, access policies and encryption keys, then automated deployment through GitLab CI/CD.</p>
+              <p>I switched the Java service to local reads and used Kafka to keep the cache current. In tests, lookup time fell from 38.9 to 1.5 seconds per 100 messages. One trading desk saw <strong>4× higher throughput</strong>.</p>
+              <p>I also fixed a bug that generated 100–200 false exceptions a day and cleared over 95% of the backlog.</p>
+              <ul class="tech" aria-label="Tech stack"><li>Java</li><li>TypeScript</li><li>AWS CDK</li><li>DynamoDB</li><li>Lambda</li><li>Kafka</li><li>GitLab CI/CD</li></ul>
+            </div>
+          </details>
+          <details class="job" open>
+            <summary>
+              <span><strong>Goldman Sachs</strong><span class="description">Summer Analyst · Software Engineering</span></span>
+              <span class="date">May – Jul 2024</span>
+            </summary>
+            <div class="job-copy">
+              <p>I moved foreign exchange calculations to a shared Spark framework and built a REST service for position data. My Python and SQL checks validated around 300 million rows per business day.</p>
+              <ul class="tech" aria-label="Tech stack"><li>Java</li><li>Apache Spark</li><li>Snowflake</li><li>Python</li><li>SQL</li><li>REST</li><li>JUnit</li></ul>
+            </div>
+          </details>
+        </section>
+        <section aria-labelledby="education-heading">
+          <h2 id="education-heading">Education</h2>
+          <div class="school"><span><strong>IIIT Delhi</strong><span class="description">B.Tech. in Computer Science and Biosciences</span></span><span class="date">2021 – 2025</span></div>
+        </section></main>
+    </template>
+    <template data-path="/projects/" data-page="projects" data-title="Projects · Kumar Aryan Singh" data-description="Projects in developer tools, public data and bioinformatics.">
+      <main hidden tabindex="-1"><h1>Projects <span class="project-count">[08]</span></h1>
+<ol class="project-index">
+  <li>
+    <a class="project-row" href="https://kumararyan1.github.io/india-tax-rupee/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">01</span>Where Did My Tax Go?<span aria-hidden="true">↗</span></a>
+    <div class="project-panel" id="preview-1">
+      <div class="project-content">
+        <a class="shot" data-preview="where-did-my-tax-go" href="https://kumararyan1.github.io/india-tax-rupee/" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/where-did-my-tax-go.webp?v=3" alt="Where Did My Tax Go? preview" decoding="async"></a>
+        <div class="project-caption">
+          <span class="project-tag">[public data]</span>
+          <strong>Where Did My Tax Go?</strong>
+          <p>See how India’s Union Budget allocates each rupee of tax you pay.</p>
+          <ul class="tech" aria-label="Tech stack"><li>JavaScript</li><li>CSS</li><li>Vite</li><li>SVG</li><li>Canvas</li><li>Vitest</li><li>Playwright</li></ul>
+          <a href="https://kumararyan1.github.io/india-tax-rupee/" target="_blank" rel="noopener noreferrer" aria-label="Where Did My Tax Go? Live">Live ↗</a><a href="https://github.com/kumararyan1/india-tax-rupee" target="_blank" rel="noopener noreferrer" aria-label="Where Did My Tax Go? Code">Code ↗</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li>
+    <a class="project-row" href="https://github.com/kumararyan1/battdoctor" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">02</span>Battdoctor<span aria-hidden="true">↗</span></a>
+    <div class="project-panel" id="preview-2">
+      <div class="project-content">
+        <a class="shot" data-preview="battdoctor" href="https://github.com/kumararyan1/battdoctor" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/battdoctor.webp?v=3" alt="Battdoctor preview" decoding="async"></a>
+        <div class="project-caption">
+          <span class="project-tag">[macos]</span>
+          <strong>Battdoctor</strong>
+          <p>Track battery drain and identify power-hungry apps on your Mac.</p>
+          <ul class="tech" aria-label="Tech stack"><li>Swift</li><li>SwiftUI</li><li>Python</li><li>SQLite</li><li>AppKit</li><li>Combine</li><li>Typer</li><li>Rich</li><li>Jinja2</li><li>Plotly</li></ul>
+          <a href="https://github.com/kumararyan1/battdoctor" target="_blank" rel="noopener noreferrer" aria-label="Battdoctor Code">Code ↗</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li>
+    <a class="project-row" href="https://kumararyan1.github.io/reconify/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">03</span>Reconify<span aria-hidden="true">↗</span></a>
+    <div class="project-panel" id="preview-3">
+      <div class="project-content">
+        <a class="shot" data-preview="reconify" href="https://kumararyan1.github.io/reconify/" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/reconify.webp?v=3" alt="Reconify preview" decoding="async"></a>
+        <div class="project-caption">
+          <span class="project-tag">[data tools]</span>
+          <strong>Reconify</strong>
+          <p>Compare profit and loss data in CSV and Excel files to find mismatched cells.</p>
+          <ul class="tech" aria-label="Tech stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>ExcelJS</li><li>Papa Parse</li></ul>
+          <a href="https://kumararyan1.github.io/reconify/" target="_blank" rel="noopener noreferrer" aria-label="Reconify Live">Live ↗</a><a href="https://github.com/kumararyan1/reconify" target="_blank" rel="noopener noreferrer" aria-label="Reconify Code">Code ↗</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li>
+    <a class="project-row" href="https://academic.oup.com/nar/article/54/W1/W374/8709442" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">04</span>LiMeNEx<span aria-hidden="true">↗</span></a>
+    <div class="project-panel" id="preview-4">
+      <div class="project-content">
+        <a class="shot" data-preview="limenex" href="https://academic.oup.com/nar/article/54/W1/W374/8709442" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/limenex.webp?v=3" alt="LiMeNEx preview" decoding="async"></a>
+        <div class="project-caption">
+          <span class="project-tag">[research]</span>
+          <strong>LiMeNEx</strong>
+          <p>Explore the links between genes and lipid metabolism. Published in Nucleic Acids Research.</p>
+          <ul class="tech" aria-label="Tech stack"><li>Python</li><li>Dash</li><li>Flask</li><li>React</li></ul>
+          <a href="https://academic.oup.com/nar/article/54/W1/W374/8709442" target="_blank" rel="noopener noreferrer" aria-label="LiMeNEx Paper">Paper ↗</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li data-scene="network">
+    <button class="project-row" type="button"><span aria-hidden="true">05</span>MCP Tool Server<span aria-hidden="true">›</span></button>
+    <div class="project-panel" id="preview-5">
+      <div class="project-content">
+        <div class="drawing"></div>
+        <div class="project-caption">
+          <span class="project-tag">[developer tools]</span>
+          <strong>MCP Tool Server</strong>
+          <p>Calculate loan payments and compound interest with Python tools exposed through MCP.</p>
+          <ul class="tech" aria-label="Tech stack"><li>Python</li><li>MCP</li></ul>
+
+        </div>
+      </div>
+    </div>
+  </li>
+  <li data-scene="tree">
+    <a class="project-row" href="https://github.com/kumararyan1/SurvivorGen" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">06</span>SurvivorGen<span aria-hidden="true">↗</span></a>
+    <div class="project-panel" id="preview-6">
+      <div class="project-content">
+        <div class="drawing"></div>
+        <div class="project-caption">
+          <span class="project-tag">[machine learning]</span>
+          <strong>SurvivorGen</strong>
+          <p>A team research project using decision trees to model breast cancer survival.</p>
+          <ul class="tech" aria-label="Tech stack"><li>Python</li><li>pandas</li><li>scikit-learn</li></ul>
+          <a href="https://github.com/kumararyan1/SurvivorGen" target="_blank" rel="noopener noreferrer" aria-label="SurvivorGen Code">Code ↗</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li data-scene="bag">
+    <a class="project-row" href="https://github.com/kumararyan1/BigMango" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">07</span>BigMango<span aria-hidden="true">↗</span></a>
+    <div class="project-panel" id="preview-7">
+      <div class="project-content">
+        <div class="drawing"></div>
+        <div class="project-caption">
+          <span class="project-tag">[marketplace]</span>
+          <strong>BigMango</strong>
+          <p>A marketplace where sellers list products and buyers browse and place orders.</p>
+          <ul class="tech" aria-label="Tech stack"><li>Python</li><li>MySQL</li><li>MySQL Connector/Python</li></ul>
+          <a href="https://github.com/kumararyan1/BigMango" target="_blank" rel="noopener noreferrer" aria-label="BigMango Code">Code ↗</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li data-scene="game">
+    <a class="project-row" href="https://github.com/kumararyan1/Tank-Wars" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">08</span>Tank Wars<span aria-hidden="true">↗</span></a>
+    <div class="project-panel" id="preview-8">
+      <div class="project-content">
+        <div class="drawing"></div>
+        <div class="project-caption">
+          <span class="project-tag">[game]</span>
+          <strong>Tank Wars</strong>
+          <p>A desktop game built with Java and LibGDX.</p>
+          <ul class="tech" aria-label="Tech stack"><li>Java</li><li>libGDX</li><li>LWJGL 3</li><li>Gradle</li></ul>
+          <a href="https://github.com/kumararyan1/Tank-Wars" target="_blank" rel="noopener noreferrer" aria-label="Tank Wars Code">Code ↗</a>
+        </div>
+      </div>
+    </div>
+  </li>
+</ol></main>
+    </template>
+    <template data-path="/blog/reading-battery-drain/" data-page="blog" data-title="What’s keeping your Mac awake? · Kumar Aryan Singh" data-description="How Battdoctor looks beyond CPU usage to explain a short battery life.">
+      <main hidden tabindex="-1"><article><a href="/blog/">← All posts</a><h1>What’s keeping your Mac awake?</h1><time datetime="2026-12-15">15 Dec 2026</time>
+    <p>A Mac can sit on a desk all afternoon with almost nothing happening on screen and still lose a surprising amount of charge. A quick look at CPU usage might tell you what’s busy right now. It won’t tell you whether the machine ever went to sleep.</p>
+<p>One place to look is a power assertion. That’s a request an app makes to macOS to keep the computer or display awake. It makes sense during a video call. It’s worth investigating if the call ended an hour ago.</p>
+<p>Run pmset -g assertions in Terminal and look for processes holding an assertion that prevents idle sleep. If you recognize one, close the app when it’s safe to do so and check again. A single assertion is a clue, not proof of a problem.</p>
+<p>Battdoctor puts those clues next to process history, memory pressure and battery readings. It ranks likely causes and generates an offline report. The estimates are useful for deciding what to check first, even when the system can’t tell you exactly how many watts each app used.</p><p><a href="https://github.com/kumararyan1/battdoctor">Explore Battdoctor on GitHub ↗</a></p></article></main>
+    </template>
+    <template data-path="/blog/" data-page="blog" data-title="Blog · Kumar Aryan Singh" data-description="Notes on engineering and the tools I build.">
+      <main hidden tabindex="-1"><h1>Blog</h1><a class="entry" href="/blog/reading-battery-drain/"><time datetime="2026-12-15">15 Dec 2026</time><strong>What’s keeping your Mac awake? ↗</strong><span>How Battdoctor looks beyond CPU usage to explain a short battery life.</span></a></main>
+    </template>
+    <script src="/script.js?v=11"></script>
     <script src="/globe.js?v=3"></script>
-    <script src="/script.js?v=10"></script>
+    <script src="/projects.js?v=3"></script>
   </body>
 </html>

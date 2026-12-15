@@ -53,16 +53,14 @@ const latest = newest ? `<section class="overview">
 
 const pages = {home:"/",work:"/work/",blog:"/blog/",projects:"/projects/"};
 const urls = [];
+const views = [];
 function render(page, title, description, content, path = pages[page]) {
   const nav = Object.entries(pages).map(([key, href]) =>
     `<a href="${href}"${key === page ? ' aria-current="'+(href===path?'page':'location')+'"' : ""}>${key[0].toUpperCase()+key.slice(1)}</a>`
   ).join("\n          ");
   const url = base + path;
-  const tokens = {page, nav, url, title: escape(title ? title+" · "+author : author),
-    description: escape(description), content, globe:page==="home"?'<script src="/globe.js?v=3"></script>':""};
-  const output = layout.replace(/{{(\w+)}}/g, (_, key) => tokens[key]).replace(/ +$/gm, "");
-  mkdirSync("."+path, {recursive:true});
-  writeFileSync("."+path+"index.html",output+"\n");
+  views.push({page, nav, url, path, title: escape(title ? title+" · "+author : author),
+    description: escape(description), content});
   urls.push(url);
 }
 render("home","","Software engineer. I’m interested in financial markets and the distributed systems that power them.",read("home.html").replace("{{featured}}",featured).replace("{{latest}}",latest));
@@ -85,6 +83,17 @@ for (const p of posts) {
     <pubDate>${date(p).toUTCString()}</pubDate><description>${summary}</description></item>`);
 }
 render("blog","Blog","Notes on engineering and the tools I build.",'<h1>Blog</h1>'+entries.join("\n"));
+// Keep each URL independently usable. Other views are inert until JS mounts them.
+for (const current of views) {
+  const templates = views.filter(view => view !== current).map(view =>
+    `<template data-path="${view.path}" data-page="${view.page}" data-title="${view.title}" data-description="${view.description}">
+      <main hidden tabindex="-1">${view.content}</main>
+    </template>`).join("\n    ");
+  const output = layout.replace(/{{(\w+)}}/g, (_, key) =>
+    key === "templates" ? templates : current[key]).replace(/ +$/gm, "");
+  mkdirSync("."+current.path, {recursive:true});
+  writeFileSync("."+current.path+"index.html",output+"\n");
+}
 writeFileSync("rss.xml",`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
   <title>${author} · Blog</title><link>${base}/blog/</link>
