@@ -1,3 +1,14 @@
 name = "spotify-now-playing"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
+
+[[send_email]]
+name = "CONTACT_EMAIL"
+destination_address = "karyansingh06@gmail.com"
+
+[[ratelimits]]
+name = "CONTACT_LIMIT"
+namespace_id = "4173"
+[ratelimits.simple]
+limit = 3
+period = 60
