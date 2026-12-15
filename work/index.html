@@ -121,18 +121,52 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Kumar Aryan Singh",
-        "url": "https://airon.sh/",
-        "jobTitle": "Software Engineer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Goldman Sachs"
-        },
-        "sameAs": [
-          "https://github.com/kumararyan1",
-          "https://www.linkedin.com/in/kumararyan1",
-          "https://x.com/aironsingh"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://airon.sh/#person",
+            "name": "Kumar Aryan Singh",
+            "url": "https://airon.sh/",
+            "jobTitle": "Software Engineer",
+            "description": "Software engineer. I’m interested in financial markets and the distributed systems that power them.",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Goldman Sachs"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "IIIT Delhi"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bengaluru",
+              "addressRegion": "Karnataka",
+              "addressCountry": "IN"
+            },
+            "knowsAbout": [
+              "Software engineering",
+              "Financial markets",
+              "Distributed systems",
+              "Cloud infrastructure",
+              "Developer tooling"
+            ],
+            "sameAs": [
+              "https://github.com/kumararyan1",
+              "https://www.linkedin.com/in/kumararyan1",
+              "https://x.com/aironsingh"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://airon.sh/#website",
+            "url": "https://airon.sh/",
+            "name": "Kumar Aryan Singh",
+            "description": "Personal site of Kumar Aryan Singh, software engineer.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://airon.sh/#person"
+            }
+          }
         ]
       }
     </script>
