@@ -70,7 +70,7 @@ h1 {font-size: clamp(30px, 5vw, 43px); font-weight: 600; letter-spacing: -.05em;
 section {margin-top: 50px;}
 h2 {display: flex; gap: 18px; align-items: center; color: var(--muted); text-transform: uppercase; letter-spacing: .13em; font-size: 12px; font-weight: 600; margin-bottom: 15px;}
 h2::after {content: ""; height: 1px; background: var(--line); flex: 1;}
-.project, .job summary, .school, footer, .now-playing {display: flex; align-items: center; gap: 16px;}
+.project, .job summary, .school, footer {display: flex; align-items: center; gap: 16px;}
 .project, .job summary, .school {padding: 13px 0;}
 .description {display: block; font-size: 15px; margin-top: 2px; color: var(--muted);}
 .icon {
@@ -103,163 +103,6 @@ a:hover .arrow, .intro nav a:hover::after {color: var(--mint);}
 .job p + p {margin-top: 12px;}
 .job p { font-size: 15px; color: #c7c8cb;}
 footer {justify-content: space-between; border-top: 1px solid var(--line); margin-top: auto; padding: 17px 0 24px; color: var(--muted);}
-.now-playing {
-  margin-top: 40px;
-  font-family: var(--mono);
-  --surface: #101010;
-  --surface-2: #181818;
-  --accent: #1db954;
-  --text: #e8e8e8;
-  --text-muted: #9a9a9a;
-  --text-dim: #8a8a8a;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  background: linear-gradient(
-    135deg,
-    rgba(29, 185, 84, 0.13) 0%,
-    rgba(29, 185, 84, 0.035) 42%,
-    var(--surface) 78%
-  );
-  border: 1px solid rgba(29, 185, 84, 0.16);
-  border-radius: 12px;
-  user-select: none;
-}
-
-.now-playing-art-wrap {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-}
-
-.now-playing-art,
-.now-playing-placeholder {
-  width: 100%;
-  height: 100%;
-  border-radius: 6px;
-  display: block;
-}
-
-.now-playing-art {
-  display: none;
-  object-fit: cover;
-}
-
-.now-playing-placeholder {
-  display: block;
-  padding: 10px;
-  background-color: var(--surface-2);
-  fill: var(--accent);
-}
-
-.now-playing.has-art .now-playing-art {
-  display: block;
-}
-
-.now-playing.has-art .now-playing-placeholder {
-  display: none;
-}
-
-.now-playing-meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.now-playing-title {
-  color: var(--text);
-  font-size: 0.85rem;
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.now-playing-artist {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.now-playing-state {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.now-playing-status {
-  color: var(--text-dim);
-  font-size: 0.72rem;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.now-playing.is-playing .now-playing-status {
-  color: var(--accent);
-}
-
-.now-playing-equalizer {
-  display: none;
-  align-items: flex-end;
-  gap: 2px;
-  height: 12px;
-}
-
-.now-playing.is-playing .now-playing-equalizer {
-  display: inline-flex;
-}
-
-.now-playing-equalizer i {
-  width: 2px;
-  height: 12px;
-  background-color: var(--accent);
-  border-radius: 1px;
-  transform-origin: bottom;
-  animation: equalizer 1.1s ease-in-out infinite;
-}
-
-.now-playing-equalizer i:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.now-playing-equalizer i:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-@keyframes equalizer {
-  0%,
-  100% {
-    transform: scaleY(0.25);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-@media (max-width: 480px) {
-  .now-playing {
-    gap: 12px;
-    padding: 10px 12px;
-  }
-
-  .now-playing-art-wrap {
-    width: 42px;
-    height: 42px;
-  }
-
-  .now-playing-placeholder {
-    padding: 10px;
-  }
-
-  .now-playing-status {
-    font-size: 0.66rem;
-  }
-}
 @media (max-width: 640px) {
 
   .globe {width: 23%; top: 0;}
@@ -343,9 +186,6 @@ dialog :is(input, textarea):focus {outline: none; border-color: var(--mint);}
 }
 @keyframes appear {from {opacity: 0; transform: translateY(7px);}}
 @keyframes fade {from {opacity: 0;}}
-@media (prefers-reduced-motion: reduce) {
-  .now-playing-equalizer i {animation: none;}
-}
 
 /* Shared navigation and footer */
 .top, .brand, .pages, .controls, .controls a, .controls button {
@@ -367,8 +207,7 @@ dialog :is(input, textarea):focus {outline: none; border-color: var(--mint);}
 }
 main {padding: clamp(30px, 6vh, 76px) 0 56px;}
 .home main {flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 0;}
-.home .intro {margin: auto 0;}
-.home .now-playing {margin: clamp(26px, 6vh, 76px) 0 10px;}
+.home .intro {margin: auto 0; padding-bottom: min(5vh, 48px);}
 .controls {gap: 16px;}
 .controls a {gap: 7px; min-height: 40px;}
 .controls svg {width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;}
@@ -406,14 +245,6 @@ article p a {color: var(--mint); text-decoration: underline; text-underline-offs
 [data-theme="light"] :is(.bio,.job p,.social:not(:hover),.project:hover .description) {color: #40484a;}
 [data-theme="light"] .globe span {background-image: linear-gradient(135deg, #317e63, #116341 48%, #254f40);}
 [data-theme="light"] .job-copy, [data-theme="light"] .intro nav a {border-color: #d3ded9;}
-[data-theme="light"] .now-playing {
-  --surface: #f8fbf9;
-  --surface-2: #e1f5e8;
-  --accent: #117842;
-  --text: var(--ink);
-  --text-muted: var(--muted);
-  --text-dim: #46574b;
-}
 [data-theme="light"] .project .icon {color: #12654c;}
 [data-theme="light"] .project:nth-of-type(1) .icon {color: #995a00;}
 [data-theme="light"] .project:nth-of-type(3) .icon {color: #684eb3;}
@@ -426,7 +257,6 @@ article p a {color: var(--mint); text-decoration: underline; text-underline-offs
   .top {padding: 20px 0 12px;}
   .brand {font-size: 15px;}
   .pages {font-size: 14px; gap: 16px;}
-  .home .now-playing {margin: 22px 0 0;}
   footer {padding: 12px 0 16px;}
   .controls {gap: 12px;}
   article p {font-size: 16px;}
@@ -439,7 +269,6 @@ article p a {color: var(--mint); text-decoration: underline; text-underline-offs
 @media (max-height: 640px) {
   .home .top, .home footer {padding-block: 8px;}
   .home main {padding: 10px 0;}
-  .home .now-playing {margin: 14px 0 0;}
   .home .location {margin-bottom: 12px;}
   .home .intro nav {margin-top: 8px;}
 }

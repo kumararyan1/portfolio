@@ -1,5 +1,5 @@
-name = "spotify-now-playing"
-main = "src/index.js"
+name = "portfolio-contact"
+main = "src/index.mjs"
 compatibility_date = "2025-01-01"
 
 [[send_email]]

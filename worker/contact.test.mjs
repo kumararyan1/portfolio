@@ -1,10 +1,10 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import { contact } from "./src/contact.mjs";
+import worker from "./src/index.mjs";
 
 const draft = {email:"visitor@example.org", subject:"Hello", message:"Test message"};
 function submit(data, env, origin = "https://airon.sh") {
-  return contact(new Request("https://example.org/contact", {
+  return worker.fetch(new Request("https://example.org/contact", {
     method:"POST", headers:{"Origin":origin,"Content-Type":"application/json"},
     body:JSON.stringify(data),
   }), env);
@@ -30,4 +30,14 @@ test("invalid and rate-limited requests never reach delivery", async () => {
   assert.equal((await submit(draft, env)).status,502);
   env.CONTACT_LIMIT.limit=async () => ({success:false});
   assert.equal((await submit(draft, env)).status,429);
+});
+
+test("only the contact route is served", async () => {
+  const res = await worker.fetch(new Request("https://example.org/"), {});
+  assert.equal(res.status, 404);
+  const options = await worker.fetch(new Request("https://example.org/contact", {
+    method: "OPTIONS", headers: {Origin: "https://airon.sh"},
+  }), {});
+  assert.equal(options.status, 204);
+  assert.equal(options.headers.get("Access-Control-Allow-Origin"), "https://airon.sh");
 });

@@ -4,4 +4,4 @@ The site serves static HTML from the repository root. Edit the page fragments in
 
 For a new blog post, add an entry to `_content/posts.json` with a unique lowercase slug, title, date (YYYY-MM-DD), summary and body (an array of paragraphs). The link and linkText fields are optional.
 
-The Worker handles Spotify playback and contact submissions. The contact form only checks drafts on localhost. See SPOTIFY_SETUP.md for playback configuration.
+The contact form only checks drafts on localhost. Before publishing, deploy the `portfolio-contact` Worker from `worker/` and verify its `/contact` endpoint matches the URL in `script.js`. The Worker uses the verified email destination and rate limit configured in `wrangler.toml`. Run the local tests with `node --test worker/contact.test.mjs`.
