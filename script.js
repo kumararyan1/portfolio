@@ -134,3 +134,31 @@ document.addEventListener("visibilitychange", () => {
 });
 
 fetchSpotifyNowPlaying();
+
+// Animate from the current height, including when a click reverses a transition.
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+for (const details of document.querySelectorAll("details")) {
+  const summary = details.querySelector("summary");
+  let animation;
+  let expanding;
+  summary.addEventListener("click", (event) => {
+    if (!details.animate || (reduceMotion.matches && !animation)) return;
+    event.preventDefault();
+    const start = details.getBoundingClientRect().height;
+    expanding = animation ? !expanding : !details.open;
+    animation?.cancel();
+    details.classList.add("moving");
+    details.open = expanding;
+    const end = details.getBoundingClientRect().height;
+    details.open = true;
+    animation = details.animate(
+      [{height: start + "px"}, {height: end + "px"}],
+      {duration: reduceMotion.matches ? 0 : expanding ? 300 : 230, easing: "cubic-bezier(.22,.8,.28,1)"},
+    );
+    animation.onfinish = () => {
+      details.open = expanding;
+      details.classList.remove("moving");
+      animation = null;
+    };
+  });
+}

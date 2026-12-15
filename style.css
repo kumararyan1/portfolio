@@ -286,3 +286,24 @@ footer {justify-content: space-between; border-top: 1px solid var(--line); margi
   a:hover .arrow {transform: translate(2px,-2px);}
   a:hover .icon {transform: translateY(-2px);}
 }
+
+details {display: flow-root;}
+details.moving {overflow: clip;}
+details.moving > summary {overflow-anchor: none;}
+@media (prefers-reduced-motion: no-preference) {
+  html {scroll-behavior: smooth;}
+  a, summary, strong, button, .description, input, textarea {
+    transition: color .18s, background-color .18s, border-color .18s, transform .2s ease-out;
+  }
+  a.project:hover .description {color: #c7caca;}
+  .social:hover {transform: translateY(-2px);}
+  .icon {transition: transform .22s ease, border-color .22s ease;}
+  a:hover .icon {border-color: color-mix(in srgb, currentColor 40%, transparent);}
+  header, main {animation: appear .36s ease-out backwards;}
+  main {animation-delay: .06s;}
+}
+@keyframes appear {from {opacity: 0; transform: translateY(7px);}}
+@keyframes fade {from {opacity: 0;}}
+@media (prefers-reduced-motion: reduce) {
+  .now-playing-equalizer i {animation: none;}
+}
