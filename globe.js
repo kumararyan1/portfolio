@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0
 // Adapted 2026-12-15 from the ascii-live contributors' wireframe globe.
 // https://github.com/hugomd/ascii-live/blob/master/frames/globe.go
-// Globe map retained. Original point meshes, morphing and ASCII renderer.
+// Original point meshes, morphing and ASCII renderer. Globe map removed.
 // Distributed without warranty. See LICENSE-globe.txt.
 (() => {
   const button = document.querySelector(".globe");
@@ -11,34 +11,6 @@
   canvas.setAttribute("aria-hidden", "true");
   button.replaceChildren(canvas);
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const land = [
-    "................................................................",
-    "..............####..............................................",
-    "..........##########.....................###....................",
-    "........##############.................#####....................",
-    ".......################..............########...####............",
-    "......########..########............################............",
-    "......######......######...........##################...........",
-    ".....######........#####..........########...#########..........",
-    ".....#####..........####.........#######.......#######..........",
-    ".....####...........####.........######.........######..........",
-    "......###...........###..........#####...........#####..........",
-    ".......##..........###...........####.............#####.........",
-    "........##........###.............###..............####.........",
-    ".........###.....###...............##..............####.........",
-    "..........########..................#..............###..........",
-    "...........######.................................####..........",
-    "............####.................................####...........",
-    ".............###................................#####...........",
-    "..............##...............................######...........",
-    "...............#..............................#######...........",
-    ".............................................#######............",
-    "............................................######..............",
-    "...........................................#####................",
-    "..........................................####..................",
-    "................................................................",
-    "................................................................",
-  ];
   // Quantized 5-bit luminance for the supplied portraits, in both palettes.
   const portrait = [
     "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -306,7 +278,7 @@
   ].join("");
   const {sin, cos, PI, hypot, abs} = Math;
   const W = 90, H = 64, tau = PI*2;
-  const names = ["me", "globe", "cube", "guts", "torus", "trefoil knot"];
+  const names = ["me", "möbius ribbon", "toroidal coil", "guts", "torus", "trefoil knot"];
   const mix = (a,b,t) => a + (b-a)*t;
   const clamp = n => Math.min(1, Math.max(0,n));
   const photos = new Map([[0, portrait], [3, guts], [6, portraitLight], [9, gutsLight]]);
@@ -344,18 +316,26 @@
     return data;
   }
   const surfaces = {
+    // Three half-turns join the two edges into one continuous Möbius ribbon.
     1(u,v) {
-      const lat=(v-.5)*PI, r=cos(lat);
-      const ground=land[Math.floor(v*land.length)][Math.floor(u*64)]==="#";
-      const grid=u*8%1<.02 || v*6%1<.025;
-      return [r*sin(tau*u), sin(lat), r*cos(tau*u), ground ? 1 : grid ? .79 : .32];
+      const a=tau*u, twist=1.5*a, across=2*v-1;
+      const radius=.68+.34*across*cos(twist);
+      const height=.34*across*sin(twist)+.12*cos(3*a);
+      const tone=abs(across)>.91 ? 1.7 : .95;
+      return [radius*sin(a),height,radius*cos(a),tone];
     },
+    // Wind a spring around a circle. The tube's cross section stays
+    // perpendicular to the winding, including at the inner bends.
     2(u,v) {
-      const lat=(v-.5)*PI;
-      const x=cos(lat)*sin(tau*u), y=sin(lat), z=cos(lat)*cos(tau*u);
-      const r=.615/Math.max(abs(x),abs(y),abs(z));
-      const edge=[x,y,z].filter(t=>abs(t*r)>.59).length>1;
-      return [r*x,r*y,r*z,edge ? 2.1 : .74];
+      const a=tau*u, turns=10, phase=turns*a, wire=.084;
+      const radius=.69+.24*cos(phase);
+      const length=hypot(radius,.24*turns);
+      const normal=.24+wire*cos(tau*v);
+      const binormal=wire*sin(tau*v)/length;
+      const radial=.69+normal*cos(phase)-binormal*radius*sin(phase);
+      const height=normal*sin(phase)+binormal*radius*cos(phase);
+      const tangent=-binormal*.24*turns;
+      return [radial*sin(a)+tangent*cos(a),height,radial*cos(a)-tangent*sin(a),1.12];
     },
     4(u,v) {
       const r=.68+.335*cos(tau*v);
@@ -368,16 +348,22 @@
       return [x,-z,y,1];
     },
   };
+  const speeds = {1:.58, 2:.57, 4:1.05, 5:.36};
   const meshes = new Map();
   const depth = new Float32Array(W*H), tones = new Float32Array(W*H);
   let clock=0, target=0, progress=1, transition;
   function project() {
-    if (!meshes.has(target)) meshes.set(target,mesh(surfaces[target],384,target===2 ? 216 : 144));
+    if (!meshes.has(target)) {
+      // Spend more samples along the coil than around its narrow wire.
+      const [cols,rows]=target===2 ? [1280,44] : [384,144];
+      meshes.set(target,mesh(surfaces[target],cols,rows));
+    }
     const data=meshes.get(target);
     depth.fill(-2);
     tones.fill(0);
-    const angle=clock*(target===4 ? 1.05 : .36)-.56;
-    const pitch=target===4 ? 1.09 : (target===5 ? 1.09 : .36)+.14*sin(angle);
+    const angle=clock*speeds[target]-.56;
+    const pitch=target===2 ? .88+.26*sin(1.5*angle) :
+      target===4 ? 1.09 : (target===5 ? 1.09 : .92)+.14*sin(angle);
     const c=cos(angle), s=sin(angle), cp=cos(pitch), sp=sin(pitch);
     for (let k=0; k<data.length; k+=7) {
       const x=data[k], y=data[k+1], z=data[k+2], rz=z*c-x*s;

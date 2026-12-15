@@ -2,7 +2,7 @@
 
 this is the code behind [airon.sh](https://airon.sh), my little corner of the internet.
 
-i'm still tinkering with it. so far, i've built a place to share my projects, a blog i'll get around to writing someday, and an ASCII version of my face that turns into a globe when you click it.
+i'm still tinkering with it. so far, i've built a place to share my projects, a blog i'll get around to writing someday, and an ASCII version of my face that morphs into a möbius ribbon when you click it.
 
 eventually, i'd like to turn this into a template you can use for your own site. for now, feel free to poke around.
 
