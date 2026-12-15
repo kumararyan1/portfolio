@@ -224,7 +224,7 @@ main {padding: clamp(30px, 6vh, 76px) 0 56px;}
 .controls button:hover {color: var(--mint); border-color: currentColor;}
 .moon, [data-theme="light"] .sun {display: none;}
 [data-theme="light"] .moon {display: block;}
-.projects, .entry {margin-top: 32px;}
+.project-list, .entry {margin-top: 32px;}
 .entry {display: grid; gap: 6px; color: var(--muted); padding: 26px 0; border-block: 1px solid var(--line);}
 .entry strong {font-size: 22px; letter-spacing: -.025em;}
 .entry:hover span {color: var(--ink);}
@@ -267,7 +267,7 @@ article p a {color: var(--mint); text-decoration: underline; text-underline-offs
   .pages {gap: clamp(12px, 4vw, 20px);}
 }
 @media (max-height: 640px) {
-  .home .top, .home footer {padding-block: 8px;}
+  .top, footer {padding-block: 8px;}
   .home main {padding: 10px 0;}
   .home .location {margin-bottom: 12px;}
   .home .intro nav {margin-top: 8px;}
