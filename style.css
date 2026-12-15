@@ -65,8 +65,8 @@ h1 {font-size: clamp(30px, 5vw, 43px); font-weight: 600; letter-spacing: -.05em;
 .social {display: grid; place-items: center; width: 36px; height: 40px; color: #d2d4d5;}
 .social:first-of-type {margin-left: -8px;}
 .social svg {width: 20px; height: 20px;}
-.intro nav a[href^="mailto:"] {margin-left: 4px; padding: 0 0 0 20px; border-left: 1px solid #414345;}
-.intro nav a[href^="mailto:"]::after {content: '↗'; margin-left: 5px; color: var(--muted);}
+.intro nav a[aria-haspopup] {margin-left: 4px; padding: 0 0 0 20px; border-left: 1px solid #414345;}
+.intro nav a[aria-haspopup]::after {content: '↗'; margin-left: 5px; color: var(--muted);}
 section {margin-top: 50px;}
 h2 {display: flex; gap: 18px; align-items: center; color: var(--muted); text-transform: uppercase; letter-spacing: .13em; font-size: 12px; font-weight: 600; margin-bottom: 15px;}
 h2::after {content: ""; height: 1px; background: var(--line); flex: 1;}
@@ -274,4 +274,33 @@ article p a {color: var(--mint); text-decoration: underline; text-underline-offs
 }
 @media (prefers-reduced-motion: no-preference) {
   body, .controls button, footer {transition: background-color .2s ease, color .2s ease, border-color .2s ease;}
+}
+
+.work-heading, .resume-bar {display: flex; align-items: center; gap: 16px;}
+.work-heading {justify-content: space-between;}
+.download {font-size: 14px; color: var(--mint); padding: 10px 0;}
+.download:hover {text-decoration: underline; text-underline-offset: 4px;}
+#resume {padding: 0; width: min(820px, 96vw); max-width: 96vw; max-height: 94dvh; overflow: hidden; border-radius: 14px;}
+.resume-bar {padding: 8px 14px 8px 20px; min-height: 56px; font-size: 14px; border-bottom: 1px solid var(--line);}
+.resume-bar h3 {margin-right: auto; font-size: 17px;}
+.sheet {overflow: auto; max-height: calc(94dvh - 64px); overscroll-behavior: contain;}
+.sheet button {display: block; width: 100%; padding: 0; cursor: zoom-in; background: white; color: #181c1d;}
+.sheet button[aria-pressed="true"] {width: max(150%, 820px); cursor: zoom-out;}
+.sheet img {display: block; width: 100%; aspect-ratio: 210/297;}
+.sheet :focus-visible {outline-offset: -3px;}
+@media (max-width: 640px) {
+  .intro nav {gap: 5px;}
+  .intro nav a[aria-haspopup] {padding-left: 10px; margin-left: 5px;}
+  .resume-bar {padding: 6px 8px 6px 12px; gap: 10px;}
+  .resume-bar, .download {font-size: 13px;}
+  .resume-bar h3 {font-size: 15px;}
+}
+@media (max-width: 360px) {
+  .social {width: 31px;}
+  .resume-bar {gap: 6px;}
+}
+
+/* Align the visible K with the terminal mark at desktop heading sizes. */
+@media (min-width: 741px) {
+  .intro h1 {text-indent: -1px;}
 }
