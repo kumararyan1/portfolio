@@ -42,7 +42,8 @@ header {position: relative;}
   border: 0;
   background: none;
   color: var(--mint);
-  height: auto;
+  cursor: pointer;
+  container-type: inline-size;
 }
 .globe span {
   display: block;
