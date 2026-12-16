@@ -146,10 +146,23 @@
       if(row.tagName==="BUTTON") row.setAttribute("aria-expanded",String(selected));
       row.lastElementChild.textContent=desktop.matches ? (row.href?"↗":"›") : (selected?"−":"+");
     }
+    observePanel();
+    sizeList();
     time=0;
     if(active?.dataset.scene) active.querySelector(".drawing").append(canvas,pause);
     draw();
     play();
+  }
+  // Keep the desktop frame at least as tall as the active preview panel.
+  const panelResize=new ResizeObserver(()=>sizeList());
+  function sizeList() {
+    if(!desktop.matches || !active) { list.style.minHeight=""; return; }
+    const panel=active.querySelector(".project-panel");
+    if(panel) list.style.minHeight=Math.ceil(panel.getBoundingClientRect().height+6)+"px";
+  }
+  function observePanel() {
+    panelResize.disconnect();
+    if(desktop.matches && active) panelResize.observe(active.querySelector(".project-panel"));
   }
   // Delay changes while the pointer crosses other rows toward the preview.
   let pending;
