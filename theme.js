@@ -36,14 +36,12 @@
 
   // The original heading keeps its width and accessible name throughout.
   function setupDecode() {
-    const heading = document.querySelector(".intro h1");
-    if (!heading) return;
-    const name = heading.textContent;
     const code = 'std::cout << "K";';
     const glyphs = "<>{}[]*&:;01_+";
     let frame;
-    function decode() {
+    function decode(heading) {
       if (frame || reduced.matches || heading.closest("[hidden]")) return;
+      const name = heading.textContent;
       const overlay = document.createElement("span");
       overlay.className = "decode";
       overlay.setAttribute("aria-hidden", "true");
@@ -75,13 +73,19 @@
       }
       draw(start);
     }
-    heading.addEventListener("animationstart", event => {
-      if (event.animationName === "fade" && root.classList.contains("entering")) decode();
+    // The fade can start while scripts at the end of the page are still loading.
+    document.addEventListener("animationstart", event => {
+      if (event.animationName === "fade" && root.classList.contains("entering") &&
+          event.target.matches(".intro h1")) decode(event.target);
     });
-    heading.addEventListener("pointerenter", event => {
-      if (event.pointerType === "mouse" && !root.classList.contains("entering")) decode();
+    document.addEventListener("DOMContentLoaded", () => {
+      const heading = document.querySelector(".intro h1");
+      heading?.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse" && !root.classList.contains("entering")) decode(heading);
+      });
     });
   }
+  setupDecode();
 
   // Intersect a growing circle with each row of tiles. Only the two
   // endpoints per row move. Reuse each outline for the trailing wave.
@@ -171,7 +175,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     toggle = document.getElementById("theme");
     setTheme(root.dataset.theme === "light");
-    setupDecode();
     toggle.addEventListener("click", switchTheme);
     addEventListener("pageshow", () => {
       try { setTheme(localStorage.getItem(key) === "light"); } catch {}
