@@ -729,3 +729,36 @@ h1, h3, strong, .project-row, .section-head h2 {
   }
   .entering footer .controls {animation: grid-ready .5s ease-out .62s backwards;}
 }
+
+.intro h1 {position: relative;}
+.intro h1:has(.decode) {color: transparent;}
+.decode {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+}
+.decode span {
+  color: var(--mint);
+  font: 500 .77em/1 var(--mono);
+  letter-spacing: -.04em;
+}
+
+.wiping *, .wiping *::before, .wiping *::after {transition: none !important;}
+.wiping::view-transition-old(root),
+.wiping::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.wiping::view-transition-new(root) {z-index: 1;}
+
+.theme-wave {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: var(--mint);
+  opacity: 0;
+  z-index: 30;
+}
